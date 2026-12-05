@@ -1,0 +1,25 @@
+{
+ "name": "ControlApp by INFPRO",
+ "short_name": "ControlApp",
+ "description": "Cotizaciones, servicios y materiales para técnicos y contratistas",
+ "lang": "es-MX",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#fffaf0",
+ "theme_color": "#ffb300",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}
