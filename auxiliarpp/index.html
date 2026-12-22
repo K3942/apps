@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#00695C"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AuxiliArpp">
+<title>AuxiliArpp by INFPRO</title>
+<style>
+:root{--p:#00897B;--pd:#00695C;--pl:#E0F2F1;--a:#FFB300;--ink:#13201f;--mut:#5f7471;--bg:#f3f7f6;--card:#fff;--ln:#dde7e5;--red:#c62828;--ok:#2e7d32}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px}
+button,input,select,textarea{font:inherit}
+#hd{position:sticky;top:0;z-index:20;background:linear-gradient(135deg,#004D40,var(--p));color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;align-items:center;gap:10px;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+#hd .lg{width:34px;height:34px;flex:none}#hd .t{flex:1;line-height:1.1}#hd .t b{font-size:18px;letter-spacing:.2px}#hd .t b i{font-style:normal;color:var(--a)}#hd .t small{display:block;font-size:11px;opacity:.85}
+.modo{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:20px;padding:6px 10px;font-size:12px;font-weight:700}
+#main{padding:14px 14px 96px;max-width:760px;margin:0 auto;min-height:70vh}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:1px solid var(--ln);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+#nav button{flex:1;border:0;background:none;padding:8px 2px 7px;color:var(--mut);font-size:11px;position:relative}#nav button span{display:block;font-size:21px;line-height:1.1}
+#nav button.on{color:var(--pd);font-weight:800}#nav button.on::before{content:"";position:absolute;top:0;left:25%;right:25%;height:3px;border-radius:0 0 3px 3px;background:var(--p)}
+.bd{position:absolute;top:3px;right:calc(50% - 22px);background:var(--red);color:#fff;border-radius:10px;font-size:10px;padding:1px 5px;font-weight:800}
+h2{font-size:20px;margin:4px 0 10px}h3{font-size:15px;margin:14px 0 8px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 2px 8px rgba(0,60,50,.05)}
+.mut{color:var(--mut);font-size:13px}.sm{font-size:12px}.r{text-align:right}.c{text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:12px 16px;font-weight:800;background:var(--p);color:#fff;cursor:pointer}
+.btn.b{width:100%}.btn.s{padding:8px 12px;font-size:13px;border-radius:10px}.btn.l{background:var(--pl);color:var(--pd)}.btn.a{background:var(--a);color:#222}.btn.g{background:#eceff1;color:#37474f}.btn.r{background:#ffebee;color:var(--red)}.btn:disabled{opacity:.5}
+.row{display:flex;gap:8px;align-items:center}.row>*{min-width:0}.f1{flex:1}.wrap{flex-wrap:wrap}
+input,select,textarea{width:100%;border:1px solid #c9d8d5;border-radius:12px;padding:11px 12px;background:#fff;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--p);box-shadow:0 0 0 3px rgba(0,137,123,.15)}
+label{display:block;font-size:12px;font-weight:700;color:var(--mut);margin:10px 0 4px}
+textarea{min-height:96px;resize:vertical}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid #c9d8d5;background:#fff;border-radius:20px;padding:7px 11px;font-size:13px;white-space:nowrap}.chip.on{background:var(--p);border-color:var(--p);color:#fff;font-weight:700}
+.tag{display:inline-block;border-radius:20px;padding:3px 9px;font-size:11px;font-weight:800;background:var(--pl);color:var(--pd)}.tag.a{background:#fff3cd;color:#7a5600}.tag.r{background:#ffebee;color:var(--red)}.tag.g{background:#eceff1;color:#455a64}.tag.ok{background:#e8f5e9;color:var(--ok)}
+.it{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--ln);border-radius:14px;background:#fff;margin:8px 0}
+.it .ic{width:42px;height:42px;border-radius:12px;background:var(--pl);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.it b{display:block}.it .m{flex:1;min-width:0}
+.big{font-size:24px;font-weight:900}.price{font-weight:900;color:var(--pd)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px 3px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:middle}th{font-size:12px;color:var(--mut)}td.n,th.n{text-align:right;white-space:nowrap}
+td input{padding:7px 8px;border-radius:9px}
+.mic{width:76px;height:76px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#26a69a,var(--pd));color:#fff;font-size:34px;box-shadow:0 8px 20px rgba(0,105,92,.35)}.mic.on{animation:pul 1s infinite;background:var(--red)}
+@keyframes pul{50%{box-shadow:0 0 0 14px rgba(198,40,40,.15)}}
+.hero{border-radius:20px;padding:18px;color:#fff;background:linear-gradient(135deg,#004D40,#00897B 60%,#26A69A);position:relative;overflow:hidden}
+.hero h2{margin:0 0 4px}.hero p{margin:0;opacity:.9}.hero::after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:rgba(255,179,0,.25)}
+.est{border:2px solid var(--p);background:linear-gradient(180deg,#f0faf8,#fff)}
+.msg{max-width:82%;padding:8px 11px;border-radius:14px;margin:4px 0;background:#eceff1;font-size:14px}.msg.mio{margin-left:auto;background:var(--pl)}.msg small{display:block;font-size:10px;color:var(--mut);margin-top:2px}
+#m{position:fixed;inset:0;z-index:50;background:rgba(0,30,25,.5);display:none;align-items:flex-end;justify-content:center}#m>div{background:#fff;width:100%;max-width:760px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom))}
+#toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:#263238;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:60;display:none;max-width:90%;text-align:center}
+.star{font-size:30px;border:0;background:none;color:#cfd8dc;padding:0 2px}.star.on{color:var(--a)}
+.sal{font-size:34px;font-weight:900;color:var(--pd)}
+.vacio{text-align:center;color:var(--mut);padding:30px 10px}.vacio span{font-size:44px;display:block}
+.av{width:56px;height:56px;border-radius:50%;object-fit:cover;background:var(--pl);display:flex;align-items:center;justify-content:center;font-size:26px;flex:none}
+.pie{text-align:center;color:var(--mut);font-size:11.5px;margin:26px 0 10px}.pie b.p{color:#c1121f}
+.wel{min-height:100vh;background:linear-gradient(160deg,#00332c,#00695C 55%,#00897B);color:#fff;padding:calc(30px + env(safe-area-inset-top)) 18px 30px}
+.wel .op{display:block;width:100%;text-align:left;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:18px;padding:16px;margin:10px 0}
+.wel .op b{font-size:18px;display:block}.wel .op.on{background:#fff;color:var(--pd)}
+.wel input{background:rgba(255,255,255,.95)}
+.circ{position:fixed;inset:0;pointer-events:none;opacity:.06;z-index:0}
+</style></head>
+<body>
+<svg class="circ" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#00695C" stroke-width="2"><path d="M0 140h90l20 20h80"/><path d="M400 300h-90l-20 20h-70"/><path d="M0 520h110l20-20h60"/><path d="M400 680h-60l-30 30h-90"/></g></svg>
+<div id="app"></div>
+<div id="m" onclick="if(event.target===this)closeM()"><div id="mc"></div></div>
+<div id="toast"></div>
+<script>
+/* =====================================================================
+   AuxiliArpp by INFPRO · v1.0
+   Modo "Ofrezco mi oficio" (trabajador) y "Necesito a alguien" (cliente).
+   ===================================================================== */
+const VER='1.0', SRV='https://infpro-cobros.kudekmusik.workers.dev/aux';
+const A=window.Android||null, $=s=>document.querySelector(s);
+const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+(+n||0).toLocaleString('es-MX',{maximumFractionDigits:2});
+const r2=n=>Math.round((+n||0)*100)/100;
+const COM={pct:.10,min:15,max:200}, fee=m=>Math.min(COM.max,Math.max(COM.min,Math.round((+m||0)*COM.pct)));
+const OF=[['electricidad','Electricidad','⚡'],['plomeria','Plomería','🚰'],['albanileria','Albañilería','🧱'],['pintura','Pintura','🎨'],['impermeabilizacion','Impermeabilización','☔'],['tablaroca','Tablaroca','📐'],['carpinteria','Carpintería','🪚'],['herreria','Herrería','🔥'],['cctv','Cámaras y alarmas','📹'],['computo','Cómputo y redes','💻'],['clima','Aire acondicionado','❄️'],['electrodomesticos','Electrodomésticos','🔌'],['cerrajeria','Cerrajería','🔑'],['jardineria','Jardinería','🌿'],['limpieza','Limpieza','🧽'],['fletes','Fletes y mudanzas','🚚'],['mecanica','Mecánica','🔧'],['otros','Otro oficio','🛠️']];
+const ofE=k=>(OF.find(o=>o[0]==k)||OF[OF.length-1])[2], ofN=k=>(OF.find(o=>o[0]==k)||OF[OF.length-1])[1];
+const EST={abierta:['Recibiendo cotizaciones','a'],agendada:['Agendada','ok'],hecha:['Terminada','g'],cancelada:['Cancelada','r']};
+const CEST={enviada:['Enviada','a'],contra:['Modificada','a'],aceptada:['¡Aceptada!','ok'],rechazada:['No elegida','r'],retirada:['Retirada','g']};
+let S={};try{S=JSON.parse(localStorage.getItem('auxiliarpp')||'{}')}catch(e){S={}}
+const save=()=>{try{localStorage.setItem('auxiliarpp',JSON.stringify(S))}catch(e){}};
+let tab='', cache={}, cur=null, draft=null;
+const toast=(t,ms=2600)=>{const x=$('#toast');x.textContent=t;x.style.display='block';clearTimeout(x._t);x._t=setTimeout(()=>x.style.display='none',ms)};
+const modal=h=>{$('#mc').innerHTML=h;$('#m').style.display='flex'};
+function closeM(){$('#m').style.display='none';$('#mc').innerHTML=''}
+const fdt=ts=>{if(!ts)return'';const d=new Date(+ts);return d.toLocaleDateString('es-MX',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'})};
+const ago=ts=>{const m=Math.round((Date.now()-ts)/6e4);return m<1?'ahora':m<60?`hace ${m} min`:m<1440?`hace ${Math.round(m/60)} h`:`hace ${Math.round(m/1440)} d`};
+
+/* ---------- conexión con el servidor ---------- */
+async function api(p,b,silent){
+  try{const r=await fetch(SRV+p,{method:b!==undefined?'POST':'GET',headers:Object.assign({'Content-Type':'application/json'},S.id?{Authorization:'Aux '+S.id+'.'+S.tok}:{}),body:b!==undefined?JSON.stringify(b):undefined});
+    const j=await r.json().catch(()=>({error:'Respuesta no válida'}));if(!r.ok&&!silent&&j.error)toast(j.error,4000);return Object.assign(j,{_st:r.status});}
+  catch(e){if(!silent)toast('Sin conexión a internet. Intenta de nuevo.');return{error:'sin conexión',_st:0}}
+}
+const abrir=u=>{if(A&&A.abrir)A.abrir(u);else window.open(u,'_blank')};
+const compartir=t=>{if(A&&A.compartir)A.compartir(t);else if(navigator.share)navigator.share({text:t}).catch(()=>{});else abrir('https://wa.me/?text='+encodeURIComponent(t))};
+const wa=(tel,t)=>abrir('https://wa.me/52'+String(tel||'').replace(/\D/g,'').slice(-10)+'?text='+encodeURIComponent(t||''));
+
+/* ---------- voz ---------- */
+let vozCb=null, rec=null;
+function voz(cb){vozCb=cb;const b=$('#micb');
+  if(A&&A.voz){b&&b.classList.add('on');A.voz();return}
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('Tu teléfono no permite dictar aquí: usa el micrófono del teclado.');return}
+  if(rec){rec.stop();return}rec=new SR();rec.lang='es-MX';rec.interimResults=false;b&&b.classList.add('on');
+  rec.onresult=e=>window.onVoz(e.results[0][0].transcript);rec.onend=()=>{rec=null;b&&b.classList.remove('on')};rec.onerror=()=>{rec=null;b&&b.classList.remove('on')};rec.start()}
+window.onVoz=t=>{const b=$('#micb');b&&b.classList.remove('on');if(t&&vozCb)vozCb(t)};
+
+/* =====================================================================
+   BIENVENIDA
+   ===================================================================== */
+function bienvenida(){
+  const m=S._wm||'cli';
+  document.body.style.background='#00332c';
+  $('#app').innerHTML=`<div class="wel"><div class="row"><svg class="lg" viewBox="0 0 64 64" width="52" height="52">${LOGO}</svg><div><div style="font-size:26px;font-weight:900">Auxili<span style="color:var(--a)">Arpp</span></div><div style="font-size:12px;opacity:.85">by <b>INF</b><b style="color:#ff5a5f">PRO</b> · chambas con precio claro</div></div></div>
+  <p style="opacity:.9;margin:18px 0 6px">¿Cómo quieres usar AuxiliArpp? Puedes cambiar cuando quieras.</p>
+  <button class="op ${m=='cli'?'on':''}" onclick="S._wm='cli';bienvenida()"><b>🙋 Necesito a alguien</b>Describe lo que necesitas (hasta por voz), conoce cuánto cuesta y recibe cotizaciones de trabajadores de tu zona. <b style="font-size:13px;display:inline">Gratis.</b></button>
+  <button class="op ${m=='trab'?'on':''}" onclick="S._wm='trab';bienvenida()"><b>🛠️ Ofrezco mi oficio</b>Recibe chambas cerca de ti, cotiza con precios de referencia y lleva tu agenda. Tus primeras 3 chambas no pagan comisión.</button>
+  <label style="color:#cfe">Tu nombre</label><input id="wn" value="${E(S._wn||'')}" placeholder="Ej. Juan Pérez">
+  <label style="color:#cfe">Tu WhatsApp (10 dígitos)</label><input id="wt" inputmode="tel" value="${E(S._wt||'')}" placeholder="Solo se comparte cuando cierras un trato">
+  <label style="color:#cfe">Tu municipio</label><div class="row"><input id="wz" class="f1" value="${E(S._wz||'')}" placeholder="Ej. Celaya, Gto"><button class="btn a s" onclick="ubicar(z=>{$('#wz').value=$('#wz').value||'Mi ubicación';S._ll=z;toast('Ubicación aproximada lista ✔')})">📍</button></div>
+  <button class="btn a b" style="margin-top:18px" id="wgo" onclick="entrar()">Empezar</button>
+  <p class="sm" style="opacity:.75;margin-top:14px">Al continuar aceptas el aviso de privacidad de INFPRO. Tu teléfono y tu dirección solo los ve la persona con la que cierras un trato. INFPRO no cobra ni retiene el pago de las chambas: el cliente le paga directo al trabajador.</p></div>`;
+}
+async function entrar(){
+  const n=$('#wn').value.trim(),t=$('#wt').value.replace(/\D/g,''),z=$('#wz').value.trim();
+  S._wn=n;S._wt=t;S._wz=z;save();
+  if(n.length<2)return toast('Escribe tu nombre');if(t.length<10)return toast('Escribe tu WhatsApp a 10 dígitos');if(!z)return toast('Escribe tu municipio');
+  $('#wgo').disabled=true;$('#wgo').textContent='Creando tu cuenta…';
+  const r=await api('/alta',{nombre:n,tel:t,zona:z,rol:S._wm=='trab'?'trab':'cli',lat:S._ll&&S._ll.lat,lng:S._ll&&S._ll.lng});
+  $('#wgo').disabled=false;$('#wgo').textContent='Empezar';if(!r.id)return;
+  Object.assign(S,{id:r.id,tok:r.tok,cod:r.cod,yo:r.yo,modo:S._wm||'cli',ts:Date.now()});save();
+  if(A&&A.sesion)try{A.sesion(SRV,S.id+'.'+S.tok)}catch(e){}
+  document.body.style.background='';
+  if(S.modo=='trab'){tab='perfil';render();toast('Elige tus oficios para recibir chambas 👇',4000)}else{tab='pedir';render()}
+}
+function ubicar(cb){if(A&&A.ubicacion){window._ubiCb=cb;A.ubicacion();return}
+  if(!navigator.geolocation)return toast('No pude obtener tu ubicación');navigator.geolocation.getCurrentPosition(p=>cb({lat:p.coords.latitude,lng:p.coords.longitude}),()=>toast('Activa la ubicación para buscar cerca de ti'),{timeout:12000})}
+window.onUbicacion=(lat,lng)=>{if(window._ubiCb&&lat)window._ubiCb({lat,lng})};
+
+/* =====================================================================
+   ARMAZÓN
+   ===================================================================== */
+const LOGO=`<defs><linearGradient id="lgg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#26A69A"/><stop offset="1" stop-color="#004D40"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="16" fill="url(#lgg)"/><path d="M14 38c0-10 8-18 18-18s18 8 18 18" fill="#FFB300"/><rect x="10" y="37" width="44" height="6" rx="3" fill="#FFCA28"/><rect x="29" y="16" width="6" height="10" rx="2" fill="#FFCA28"/><path d="M22 50l6-6 4 4 10-10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
+const TABS=()=>S.modo=='trab'?[['bolsa','🔎','Bolsa'],['agenda','📅','Mis chambas'],['propia','🧾','Cotizar'],['saldo','💰','Saldo'],['perfil','👤','Perfil']]:[['pedir','🎙️','Pedir'],['mis','📋','Mis chambas'],['confianza','🤝','Confianza'],['perfil','👤','Perfil']];
+let badges={};
+function render(){
+  if(!S.id)return bienvenida();
+  if(!TABS().some(t=>t[0]==tab))tab=TABS()[0][0];
+  if(!$('#hd'))$('#app').innerHTML=`<div id="hd"><svg class="lg" viewBox="0 0 64 64">${LOGO}</svg><div class="t"><b>Auxili<i>Arpp</i></b><small id="hsub"></small></div><button class="modo" onclick="cambiaModo()" id="mbtn"></button></div><div id="main"></div><nav id="nav"></nav>`;
+  $('#hsub').textContent=S.modo=='trab'?'Ofrezco mi oficio':'Necesito a alguien';$('#mbtn').textContent=S.modo=='trab'?'🙋 Necesito':'🛠️ Ofrezco';
+  $('#nav').innerHTML=TABS().map(t=>`<button class="${t[0]==tab?'on':''}" onclick="go('${t[0]}')"><span>${t[1]}</span>${t[2]}${badges[t[0]]?`<i class="bd">${badges[t[0]]}</i>`:''}</button>`).join('');
+  const v=V[tab];$('#main').innerHTML=v?v():'';if(V[tab+'_']) V[tab+'_']();
+}
+const go=t=>{tab=t;badges[t]=0;render();scrollTo(0,0)};
+function cambiaModo(){S.modo=S.modo=='trab'?'cli':'trab';save();tab='';render();toast(S.modo=='trab'?'Modo: Ofrezco mi oficio 🛠️':'Modo: Necesito a alguien 🙋');
+  if(S.modo=='trab'&&!(S.yo&&S.yo.oficios&&S.yo.oficios.length))go('perfil')}
+const V={};
+const pie=()=>`<div class="pie">AuxiliArpp v${VER} · Hecho por <b>INF</b><b class="p">PRO</b> · Informática Profesional</div>`;
+
+/* =====================================================================
+   CLIENTE: PEDIR (describe → estimación → publicar)
+   ===================================================================== */
+V.pedir=()=>{const d=draft||{};
+  return `<div class="hero"><h2>¿Qué necesitas?</h2><p>Dímelo con tus palabras. Te digo cuánto cuesta más o menos y qué materiales hacen falta.</p></div>
+  <div class="card"><div class="row" style="align-items:flex-end"><div class="f1"><label>Describe el trabajo</label><textarea id="pd" placeholder="Ej. Quiero que me instalen 4 cámaras afuera de mi casa y verlas en el celular">${E(d.descr||'')}</textarea></div></div>
+  <div class="row" style="margin-top:10px"><button class="mic" id="micb" onclick="voz(t=>{const x=$('#pd');x.value=(x.value?x.value+' ':'')+t;draft=Object.assign(draft||{},{descr:x.value})})">🎙️</button><div class="f1 mut">Toca el micrófono y explícalo como se lo dirías al maestro: qué, dónde, cuánto (metros, piezas) y desde cuándo.</div></div>
+  <label>¿De qué es? (opcional)</label><div class="chips">${OF.map(o=>`<button class="chip ${d.oficio==o[0]?'on':''}" onclick="draft=Object.assign(draft||{},{descr:$('#pd').value,oficio:draft&&draft.oficio=='${o[0]}'?'':'${o[0]}'});render()">${o[2]} ${o[1]}</button>`).join('')}</div>
+  <button class="btn b" style="margin-top:10px" id="calc" onclick="calcular()">💡 Calcular precio y materiales</button></div>
+  <div id="estbox">${d.est?vistaEst(d.est,true):''}</div>${pie()}`};
+async function calcular(){const t=$('#pd').value.trim();if(t.length<6)return toast('Cuéntame un poco más de lo que necesitas');
+  draft=Object.assign(draft||{},{descr:t});$('#calc').disabled=true;$('#calc').textContent='Calculando…';
+  const r=await api('/estimar',{texto:t,oficio:draft.oficio||'',zona:S.yo&&S.yo.zona});$('#calc').disabled=false;$('#calc').textContent='💡 Calcular precio y materiales';
+  if(!r.est)return;draft.est=r.est;draft.oficio=draft.oficio||r.est.oficio;draft.mats=r.est.materiales.map(m=>Object.assign({sel:true},m));$('#estbox').innerHTML=vistaEst(r.est,true);$('#estbox').scrollIntoView({behavior:'smooth'})}
+function vistaEst(e,editable){const d=draft||{},mats=editable?(d.mats||e.materiales):e.materiales,matSel=mats.filter(m=>m.sel!==false),mt=r2(matSel.reduce((a,m)=>a+(+m.imp||0),0));
+  return `<div class="card est"><div class="row"><span class="tag">${ofE(e.oficio)} ${E(ofN(e.oficio))}</span><span class="f1"></span><span class="tag ${e.fuente=='ia'?'':'g'}">${e.fuente=='ia'?'🤖 Analizado con IA':'📋 Tabulador'}${e.real?' + precios reales':''}</span></div>
+  <h3 style="margin-top:10px">${E(e.titulo)}</h3>
+  <table>${e.conceptos.map(c=>`<tr><td>${E(c.n)}<div class="sm mut">${c.cant!=1?E(c.cant)+' '+E(c.u):'1 '+E(c.u)}${c.real?' · '+E(c.real):''}</div></td><td class="n price">${money(c.mo_min)} – ${money(c.mo_max)}</td></tr>`).join('')}</table>
+  <div class="row" style="margin-top:8px"><b class="f1">Mano de obra aproximada</b><b class="price">${money(e.mo.min)} – ${money(e.mo.max)}</b></div>
+  ${mats.length?`<h3>🧰 Lista de materiales <span class="mut sm">(aprox. ${money(mt)})</span></h3><table>${mats.map((m,i)=>`<tr><td>${editable?`<input type="checkbox" style="width:auto;margin-right:6px" ${m.sel!==false?'checked':''} onchange="draft.mats[${i}].sel=this.checked;$('#estbox').innerHTML=vistaEst(draft.est,true)">`:''}${E(m.n)}</td><td class="n mut">${E(m.cant)} ${E(m.u)}</td><td class="n">${money(m.imp)}</td></tr>`).join('')}</table>
+  <div class="row" style="margin-top:8px"><button class="btn s l" onclick="compartirMat()">📤 Enviar lista de materiales</button></div>`:''}
+  ${e.preguntas&&e.preguntas.length?`<div class="card" style="background:#fff8e1;border-color:#ffe082;margin:12px 0 0"><b>Para afinar el precio:</b>${e.preguntas.map(p=>`<div class="sm">• ${E(p)}</div>`).join('')}</div>`:''}
+  ${e.notas?`<p class="sm">💡 ${E(e.notas)}</p>`:''}
+  <div class="row" style="margin:12px 0 4px"><b class="f1">Total aproximado</b><span class="big price">${money(e.mo.min+mt)} – ${money(e.mo.max+mt)}</span></div><p class="sm mut">${E(e.aviso)}</p>
+  ${editable?formPublicar():''}</div>`}
+function compartirMat(){const d=draft;const ms=(d.mats||[]).filter(m=>m.sel!==false);compartir(`🧰 Lista de materiales para: ${d.est.titulo}\n\n${ms.map(m=>`• ${m.cant} ${m.u} — ${m.n} (aprox. ${money(m.imp)})`).join('\n')}\n\nTotal aprox.: ${money(ms.reduce((a,m)=>a+m.imp,0))}\nHecha con AuxiliArpp by INFPRO`)}
+function formPublicar(){const d=draft||{},links=(cache.vinc&&cache.vinc.trabajadores||[]).filter(x=>x.estado=='ok');
+  return `<h3>¿Quién pone los materiales?</h3><div class="chips">${[['cliente','🛒 Yo los compro'],['trabajador','🧰 Que los lleve el trabajador'],['decidir','🤔 Que me diga el trabajador']].map(o=>`<button class="chip ${(d.matpor||'decidir')==o[0]?'on':''}" onclick="draft.matpor='${o[0]}';$('#estbox').innerHTML=vistaEst(draft.est,true)">${o[1]}</button>`).join('')}</div>
+  <label>¿Para cuándo?</label><input id="pc" value="${E(d.cuando||'')}" placeholder="Ej. este sábado en la mañana / lo antes posible">
+  <label>Dirección (solo la ve el trabajador que elijas)</label><input id="pdir" value="${E(d.dir||'')}" placeholder="Calle, número y colonia">
+  ${links.length?`<label>¿A quién se lo mando?</label><select id="pdest"><option value="">📢 Publicar en la bolsa (trabajadores de mi zona)</option>${links.map(x=>`<option value="${E(x.id)}">🤝 ${E(x.alias||x.nombre)} (de confianza)</option>`).join('')}</select>`:''}
+  <button class="btn a b" style="margin-top:12px" id="pub" onclick="publicar()">📢 Pedir cotizaciones</button>`}
+async function publicar(){const d=draft;d.cuando=$('#pc').value;d.dir=$('#pdir').value;const dest=$('#pdest')?$('#pdest').value:'';
+  const est=Object.assign({},d.est,{materiales:(d.mats||[]).filter(m=>m.sel!==false)});est.mat_total=r2(est.materiales.reduce((a,m)=>a+m.imp,0));
+  $('#pub').disabled=true;const r=await api('/sol',{descr:d.descr,oficio:d.oficio||d.est.oficio,titulo:d.est.titulo,est,matpor:d.matpor||'decidir',cuando:d.cuando,dir:d.dir,dirigido:dest,zona:S.yo.zona,lat:S.yo.lat,lng:S.yo.lng});$('#pub').disabled=false;
+  if(!r.sol)return;draft=null;toast(dest?'Listo: se lo mandé a tu trabajador de confianza ✔':'¡Publicado! Te aviso en cuanto lleguen cotizaciones 🔔',4000);
+  modal(`<h2>✅ ${dest?'Enviado':'Publicado en la bolsa'}</h2><p>Los trabajadores ${dest?'':'de tu zona '}ya pueden verlo y mandarte su cotización. Compara precios, platica con ellos y elige.</p><p class="mut sm">¿Conoces a alguien que haga este trabajo? Compártele tu chamba:</p><button class="btn l b" onclick="compartir('Necesito: ${E(r.sol.titulo).replace(/'/g,'')}. Cotiza con AuxiliArpp: ${SRV}/s/${r.sol.id}')">📤 Compartir por WhatsApp</button><button class="btn b" style="margin-top:8px" onclick="closeM();verSol('${r.sol.id}')">Ver mi solicitud</button>`)}
+
+/* ---------- CLIENTE: mis chambas ---------- */
+V.mis=()=>`<h2>Mis chambas</h2><div id="lst"><div class="vacio">Cargando…</div></div>${pie()}`;
+V.mis_=async()=>{const r=await api('/sols?modo=cli',undefined,true);if(!r.sols){$('#lst').innerHTML='<div class="vacio"><span>📡</span>Sin conexión</div>';return}
+  cache.mis=r.sols;$('#lst').innerHTML=r.sols.filter(s=>s.origen!='propia').map(s=>`<div class="it" onclick="verSol('${s.id}')"><div class="ic">${ofE(s.oficio)}</div><div class="m"><b>${E(s.titulo)}</b><div class="sm mut">${ago(s.alta)} · ${E(s.zona||'')}</div><div style="margin-top:5px"><span class="tag ${EST[s.estado][1]}">${EST[s.estado][0]}</span> ${s.estado=='abierta'?`<span class="tag ${s.ncot?'ok':'g'}">${s.ncot} cotización${s.ncot==1?'':'es'}</span>`:''}</div></div></div>`).join('')||`<div class="vacio"><span>🙋</span>Aún no pides nada.<br><button class="btn" style="margin-top:12px" onclick="go('pedir')">Pedir una chamba</button></div>`};
+async function verSol(id){cur=id;const r=await api('/sol/'+id);if(!r.sol)return;const s=r.sol;cache.sol=s;
+  modal(s.soyCli?vistaSolCli(s):vistaSolTrab(s));const c=$('#chat');if(c)c.scrollTop=c.scrollHeight}
+function vistaSolCli(s){const e=s.est||{};
+  return `<div class="row"><span class="tag">${ofE(s.oficio)} ${E(ofN(s.oficio))}</span><span class="tag ${EST[s.estado][1]}">${EST[s.estado][0]}</span><span class="f1"></span><button class="btn g s" onclick="closeM()">✕</button></div>
+  <h2 style="margin-top:10px">${E(s.titulo)}</h2><p>${E(s.descr)}</p>${e.mo?`<p class="mut sm">Referencia: mano de obra ${money(e.mo.min)} – ${money(e.mo.max)}${e.mat_total?` · materiales aprox. ${money(e.mat_total)}`:''}</p>`:''}
+  <h3>${s.cots.length?'Cotizaciones':'Esperando cotizaciones…'}</h3>${s.cots.length?s.cots.map(c=>cotCard(c,s)).join(''):'<p class="mut">Te aviso en cuanto un trabajador te mande precio. Puedes compartir tu chamba para que llegue a más gente.</p>'}
+  ${s.estado=='abierta'?`<div class="row" style="margin-top:12px"><button class="btn l s f1" onclick="compartir('Necesito: ${E(s.titulo).replace(/'/g,'')}. Cotiza con AuxiliArpp: ${SRV}/s/${s.id}')">📤 Compartir</button><button class="btn r s" onclick="cancelarSol('${s.id}')">Cancelar</button></div>`:''}
+  ${s.estado=='agendada'?`<button class="btn b" style="margin-top:12px" onclick="terminar('${s.id}')">✅ Ya se terminó el trabajo</button>`:''}
+  ${['agendada','hecha'].includes(s.estado)&&!s.cal?`<button class="btn a b" style="margin-top:8px" onclick="calif('${s.id}')">⭐ Calificar al trabajador</button>`:''}`}
+function cotCard(c,s){const t=c.trab,mis=(s.msgs||[]).filter(m=>m.de==t.id||m.para==t.id);
+  return `<div class="card" style="${c.estado=='aceptada'?'border:2px solid var(--ok)':''}"><div class="row">${t.foto?`<img class="av" src="${E(t.foto)}">`:`<div class="av">${ofE((t.oficios||[])[0])}</div>`}<div class="f1"><b>${E(t.nombre)} ${t.verif?'✅':''}</b><div class="sm" style="color:#f9a825">${t.ncal?'★'.repeat(Math.round(t.cal))+` <span class="mut">(${t.ncal})</span>`:'<span class="mut">Nuevo</span>'} <span class="mut">· ${t.hechas} chambas</span></div></div><span class="tag ${CEST[c.estado][1]}">${CEST[c.estado][0]}</span></div>
+  ${tablaCot(c)}${c.fecha?`<p class="sm">📅 ${E(c.fecha)} ${E(c.hora||'')}${c.dias?` · ${E(c.dias)} día(s)`:''}</p>`:''}${c.nota?`<p class="sm">📝 ${E(c.nota)}</p>`:''}
+  ${chatBox(mis,s,t.id)}
+  ${c.estado=='aceptada'?`<div class="row wrap"><button class="btn a s f1" onclick="wa('${E(t.tel)}','Hola ${E(t.nombre).replace(/'/g,'')}, soy tu cliente de AuxiliArpp: ${E(s.titulo).replace(/'/g,'')}')">💬 WhatsApp</button><button class="btn l s f1" onclick="abrir('tel:${E(t.tel)}')">📞 Llamar</button></div>`:
+   s.estado=='abierta'&&['enviada','contra'].includes(c.estado)?`<div class="row"><button class="btn f1" onclick="aceptarCot('${c.id}','${E(t.nombre).replace(/'/g,'')}',${+c.mano+(c.llevamat?+c.mat:0)})">Elegir a ${E(t.nombre.split(' ')[0])}</button><button class="btn g s" onclick="rechazarCot('${c.id}')">No</button></div>`:''}</div>`}
+function tablaCot(c){return `<table>${c.conceptos.map(x=>`<tr><td>${E(x.n)}${x.cant!=1?` <span class="mut sm">× ${E(x.cant)} ${E(x.u||'')}</span>`:''}</td><td class="n">${money(x.imp)}</td></tr>`).join('')}
+  ${c.materiales&&c.materiales.length?`<tr><td colspan="2" class="sm mut" style="padding-top:10px">🧰 Materiales ${c.llevamat?'(los lleva el trabajador)':'(los compra el cliente)'}</td></tr>${c.materiales.map(m=>`<tr><td class="sm">${E(m.n)} <span class="mut">${E(m.cant)} ${E(m.u||'')}</span></td><td class="n sm">${money(m.imp)}</td></tr>`).join('')}`:''}</table>
+  <div class="row" style="margin-top:6px"><span class="f1 mut sm">Mano de obra</span><b class="price">${money(c.mano)}</b></div>${c.llevamat&&+c.mat?`<div class="row"><span class="f1 mut sm">+ Materiales</span><b>${money(c.mat)}</b></div><div class="row"><b class="f1">Total</b><b class="big price">${money(+c.mano+ +c.mat)}</b></div>`:''}`}
+function chatBox(ms,s,para){return `<details ${ms.length?'open':''} style="margin:8px 0"><summary class="sm" style="cursor:pointer;color:var(--pd);font-weight:700">💬 Platicar ${ms.length?`(${ms.length})`:''}</summary><div id="chat" style="max-height:220px;overflow:auto;margin:6px 0">${ms.map(m=>`<div class="msg ${m.mio?'mio':''}">${E(m.t)}<small>${fdt(m.ts)}</small></div>`).join('')}</div>
+  <div class="row"><input id="mi_${para}" placeholder="Escribe un mensaje…" onkeydown="if(event.key=='Enter')enviarMsg('${s.id}','${para}')"><button class="btn s" onclick="enviarMsg('${s.id}','${para}')">➤</button></div></details>`}
+async function enviarMsg(sol,para){const i=$('#mi_'+para);const t=i.value.trim();if(!t)return;i.value='';const r=await api('/msg',{sol,para,t});if(r.ok){if(r.oculto)toast('Por seguridad, los teléfonos se comparten al cerrar el trato.',4000);verSol(sol)}}
+function aceptarCot(id,n,tot){modal(`<h2>¿Elegir a ${E(n)}?</h2><p>Precio acordado: <b class="price">${money(tot)}</b>. Al elegirlo verás su teléfono y él verá tu dirección para ir a trabajar.</p><p class="sm mut">El pago se lo haces directo al trabajador al terminar (efectivo o transferencia), como lo acuerden.</p><button class="btn b" onclick="aceptarSi('${id}')">Sí, elegir</button><button class="btn g b" style="margin-top:8px" onclick="verSol(cur)">Regresar</button>`)}
+async function aceptarSi(id){const r=await api('/cot/'+id+'/aceptar',{});if(r.ok){toast('¡Listo! Ya puedes contactar a tu trabajador 🎉',4000);verSol(cur)}}
+async function rechazarCot(id){const r=await api('/cot/'+id+'/rechazar',{});if(r.ok)verSol(cur)}
+async function cancelarSol(id){if(!confirm('¿Cancelar esta solicitud?'))return;const r=await api('/estado',{sol:id,estado:'cancelada'});if(r.ok){closeM();render()}}
+async function terminar(id){const r=await api('/estado',{sol:id,estado:'hecha'});if(r.ok){toast('Chamba terminada ✅');verSol(id)}}
+function calif(id){window._est=5;modal(`<h2>¿Cómo te fue?</h2><div class="c" id="stars">${[1,2,3,4,5].map(i=>`<button class="star on" onclick="window._est=${i};document.querySelectorAll('.star').forEach((b,k)=>b.classList.toggle('on',k<${i}))">★</button>`).join('')}</div><label>Comentario (opcional)</label><textarea id="ct" placeholder="Puntual, limpio, buen trabajo…"></textarea><button class="btn b" style="margin-top:10px" onclick="califSi('${id}')">Enviar calificación</button>`)}
+async function califSi(id){const r=await api('/calificar',{sol:id,est:window._est,t:$('#ct').value});if(r.ok){toast('¡Gracias por calificar! ⭐');closeM();render()}}
+
+/* ---------- CLIENTE: confianza (trabajadores enlazados) ---------- */
+V.confianza=()=>`<h2>Mis trabajadores de confianza</h2><p class="mut">Agrega a los trabajadores que ya conoces con su código de AuxiliArpp (lo ven en su Perfil) para mandarles chambas directo, sin publicarlas.</p>
+  <div class="card"><label>Código del trabajador</label><div class="row"><input id="vc" placeholder="AUX-XXXXX" style="text-transform:uppercase"><button class="btn" onclick="agregarTrab()">Agregar</button></div><label>¿Cómo le dices? (opcional)</label><input id="va" placeholder="Ej. Don Chuy el plomero"></div><div id="vl"><div class="vacio">Cargando…</div></div>${pie()}`;
+V.confianza_=async()=>{const r=await api('/vinculos',undefined,true);if(!r.trabajadores)return;cache.vinc=r;
+  $('#vl').innerHTML=r.trabajadores.map(t=>`<div class="it"><div class="ic">${ofE((t.oficios||[])[0])}</div><div class="m"><b>${E(t.alias||t.nombre)}</b><div class="sm mut">${(t.oficios||[]).map(ofN).join(', ')} · ${E(t.cod)}</div><span class="tag ${t.estado=='ok'?'ok':t.estado=='pendiente'?'a':'r'}">${t.estado=='ok'?'Enlazado':t.estado=='pendiente'?'Esperando que acepte':'No aceptó'}</span></div>${t.estado=='ok'?`<button class="btn s" onclick="pedirA('${t.id}')">Mandar chamba</button>`:''}<button class="btn g s" onclick="quitarV('${t.id}')">✕</button></div>`).join('')||'<div class="vacio"><span>🤝</span>Aún no agregas trabajadores de confianza.</div>'};
+async function agregarTrab(){const c=$('#vc').value.trim().toUpperCase();if(!/^AUX-\w{5}$/.test(c))return toast('El código se ve así: AUX-AB12C');const r=await api('/vinculo',{cod:c,alias:$('#va').value});if(r.ok){toast('Le mandé tu invitación a '+r.trab.nombre+' ✔');render()}}
+async function quitarV(id){if(!confirm('¿Quitar de tus trabajadores de confianza?'))return;await api('/vinculo',{quitar:id});render()}
+function pedirA(id){draft={dest:id};go('pedir');toast('Describe la chamba y al publicar elige a tu trabajador de confianza')}
+
+/* =====================================================================
+   TRABAJADOR: BOLSA
+   ===================================================================== */
+V.bolsa=()=>{const y=S.yo||{};return `<div class="hero"><h2>Chambas cerca de ti</h2><p>${(y.oficios||[]).map(k=>ofE(k)+' '+ofN(k)).join(' · ')||'Elige tus oficios en Perfil'} · ${E(y.zona||'')} ${y.lat?`(${y.radio||25} km)`:''}</p></div>
+  <div class="row" style="margin:10px 0"><div class="f1 mut sm">${y.gratis>0?`🎁 Te quedan <b>${y.gratis}</b> chamba${y.gratis==1?'':'s'} sin comisión`:`Saldo: <b>${money(y.saldo)}</b>`}</div><button class="btn l s" onclick="render()">↻ Actualizar</button></div><div id="lst"><div class="vacio">Buscando chambas…</div></div>${pie()}`};
+V.bolsa_=async()=>{const r=await api('/sols?modo=bolsa',undefined,true);if(!r.sols){$('#lst').innerHTML='<div class="vacio"><span>📡</span>Sin conexión</div>';return}
+  $('#lst').innerHTML=r.sols.map(s=>{const e=s.est||{};return `<div class="it" onclick="verSol('${s.id}')"><div class="ic">${ofE(s.oficio)}</div><div class="m"><b>${E(s.titulo)}</b><div class="sm mut">${ago(s.alta)} · ${E(s.zona||'')}${s.km!=null?` · ${s.km} km`:''}</div><div class="sm" style="margin:4px 0">${E((s.descr||'').slice(0,110))}${(s.descr||'').length>110?'…':''}</div>
+  <div>${e.mo?`<span class="tag">Ref. ${money(e.mo.min)}–${money(e.mo.max)}</span> `:''}${s.dirigido==S.id?'<span class="tag a">🤝 Para ti</span> ':''}${s.mia?'<span class="tag ok">Ya cotizaste</span>':`<span class="tag g">${s.ncot} cotización${s.ncot==1?'':'es'}</span>`}${s.matpor=='cliente'?' <span class="tag g">Cliente compra material</span>':''}</div></div></div>`}).join('')||`<div class="vacio"><span>🔎</span>${E(r.aviso||'No hay chambas nuevas en tu zona por ahora.')}<br><br><span style="font-size:14px">Mientras, usa <b>🧾 Cotizar</b> para mandar cotizaciones profesionales a tus propios clientes (sin comisión) y comparte tu tarjeta.</span></div>`};
+function vistaSolTrab(s){const e=s.est||{},c=s.micot,cerrado=['agendada','hecha'].includes(s.estado)&&s.soyTrab;
+  return `<div class="row"><span class="tag">${ofE(s.oficio)} ${E(ofN(s.oficio))}</span><span class="tag ${EST[s.estado][1]}">${EST[s.estado][0]}</span><span class="f1"></span><button class="btn g s" onclick="closeM()">✕</button></div>
+  <h2 style="margin-top:10px">${E(s.titulo)}</h2><p>${E(s.descr)}</p><p class="sm mut">👤 ${E(s.clinom||'Cliente')} · 📍 ${E(s.zona||'')}${s.cuando?' · 🕒 '+E(s.cuando):''}</p>
+  ${s.matpor?`<p class="sm">🧰 Materiales: <b>${{cliente:'los compra el cliente',trabajador:'que los lleve el trabajador',decidir:'el cliente quiere tu recomendación'}[s.matpor]}</b></p>`:''}
+  ${e.mo?`<div class="card" style="background:var(--pl)"><b>Propuesta de la app</b><div class="sm">Mano de obra de referencia: <b>${money(e.mo.min)} – ${money(e.mo.max)}</b>${e.materiales&&e.materiales.length?` · ${e.materiales.length} materiales (aprox. ${money(e.mat_total)})`:''}</div></div>`:''}
+  ${cerrado?`<div class="card" style="border:2px solid var(--ok)"><b>📞 Datos del cliente</b><p style="margin:6px 0">${E(s.clinom)} · ${E(s.clitel||'')}<br>📍 ${E(s.dir||'Pídele la dirección')}</p><div class="row wrap"><button class="btn a s f1" onclick="wa('${E(s.clitel)}','Hola, soy tu trabajador de AuxiliArpp para: ${E(s.titulo).replace(/'/g,'')}')">💬 WhatsApp</button><button class="btn l s f1" onclick="abrir('tel:${E(s.clitel)}')">📞 Llamar</button>${s.dir?`<button class="btn l s f1" onclick="abrir('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('${E(s.dir).replace(/'/g,'')}, ${E(s.zona||'').replace(/'/g,'')}'))">🗺️ Mapa</button>`:''}</div></div>`:''}
+  ${c?`<h3>Tu cotización <span class="tag ${CEST[c.estado][1]}">${CEST[c.estado][0]}</span></h3>${tablaCot(c)}`:''}
+  ${s.estado=='abierta'&&(!c||['enviada','contra'].includes(c.estado))?`<button class="btn a b" style="margin-top:10px" onclick="formCot()">${c?'✏️ Cambiar mi cotización':'💲 Mandar cotización'}</button>`:''}
+  ${c||s.dirigido==S.id?chatBox(s.msgs||[],s,'cli'):''}
+  ${cerrado&&s.estado=='agendada'?`<button class="btn b" style="margin-top:10px" onclick="terminar('${s.id}')">✅ Terminé el trabajo</button>`:''}
+  ${s.estado=='abierta'?`<button class="btn g s" style="margin-top:12px" onclick="reportar('${s.id}')">🚩 Reportar</button>`:''}`}
+async function reportar(id){const t=prompt('¿Qué pasa con esta solicitud? (spam, ofensiva, fraude…)');if(!t)return;await api('/reportar',{ref:id,t});toast('Gracias, INFPRO lo revisará.')}
+
+/* ---------- formulario de cotización (bolsa y clientes propios) ---------- */
+let F=null;
+function nuevaF(s,propia){const e=(s&&s.est)||{},c=s&&s.micot;
+  if(c)return{sol:s.id,propia,con:c.conceptos.map(x=>Object.assign({},x)),mat:c.materiales.map(x=>Object.assign({},x)),llevamat:c.llevamat,fecha:c.fecha,hora:c.hora,dias:c.dias,nota:c.nota};
+  return{sol:s&&s.id,propia,con:(e.conceptos||[]).map(x=>({id:x.id,n:x.n,cant:x.cant,u:x.u,imp:Math.round(((x.mo_min||0)+(x.mo_max||0))/2/10)*10})),mat:(e.materiales||[]).map(m=>({n:m.n,cant:m.cant,u:m.u,pu:m.pu})),llevamat:s&&s.matpor=='trabajador',fecha:'',hora:'',dias:'',nota:''}}
+function formCot(){F=nuevaF(cache.sol,false);pintaF()}
+function pintaF(){const mano=F.con.reduce((a,x)=>a+(+x.imp||0),0),mt=r2(F.mat.reduce((a,m)=>a+(+m.cant||0)*(+m.pu||0),0)),y=S.yo||{},fe=F.propia?0:(y.gratis>0?0:fee(mano));
+  const html=`<div class="row"><h2 class="f1" style="margin:0">${F.propia?'🧾 Cotización para mi cliente':'💲 Mi cotización'}</h2><button class="btn g s" onclick="${F.propia?'closeM()':'verSol(cur)'}">✕</button></div>
+  ${F.propia?`<label>Nombre de tu cliente</label><input id="fcn" value="${E(F.clinom||'')}" oninput="F.clinom=this.value"><label>WhatsApp de tu cliente (opcional)</label><input id="fct" inputmode="tel" value="${E(F.clitel||'')}" oninput="F.clitel=this.value"><label>Trabajo</label><input value="${E(F.titulo||'')}" oninput="F.titulo=this.value" placeholder="Ej. Instalación de 4 cámaras">`:''}
+  <h3>Mano de obra</h3><table>${F.con.map((x,i)=>`<tr><td><input value="${E(x.n)}" oninput="F.con[${i}].n=this.value"><div class="row" style="margin-top:4px"><input style="width:70px" inputmode="decimal" value="${E(x.cant)}" oninput="F.con[${i}].cant=+this.value||1"><span class="sm mut">${E(x.u||'')}</span></div></td><td class="n" style="width:110px"><input inputmode="numeric" value="${E(x.imp)}" oninput="F.con[${i}].imp=+this.value||0;pintaTot()"></td><td style="width:28px"><button class="btn g s" onclick="F.con.splice(${i},1);pintaF()">✕</button></td></tr>`).join('')}</table>
+  <button class="btn l s" style="margin-top:6px" onclick="F.con.push({n:'',cant:1,u:'servicio',imp:0});pintaF()">＋ Agregar trabajo</button>
+  <h3>Materiales</h3><div class="chips"><button class="chip ${F.llevamat?'on':''}" onclick="F.llevamat=true;pintaF()">🧰 Yo los llevo (se cobran)</button><button class="chip ${!F.llevamat?'on':''}" onclick="F.llevamat=false;pintaF()">🛒 Los compra el cliente</button></div>
+  <table>${F.mat.map((m,i)=>`<tr><td><input value="${E(m.n)}" oninput="F.mat[${i}].n=this.value"></td><td style="width:62px"><input inputmode="decimal" value="${E(m.cant)}" oninput="F.mat[${i}].cant=+this.value||0;pintaTot()"></td><td style="width:84px"><input inputmode="decimal" value="${E(m.pu)}" oninput="F.mat[${i}].pu=+this.value||0;pintaTot()" title="precio unitario"></td><td style="width:28px"><button class="btn g s" onclick="F.mat.splice(${i},1);pintaF()">✕</button></td></tr>`).join('')}</table>
+  <div class="row" style="margin-top:6px"><button class="btn l s" onclick="F.mat.push({n:'',cant:1,u:'pieza',pu:0});pintaF()">＋ Agregar material</button><span class="f1"></span><span class="sm mut">cant. · precio unitario</span></div>
+  <h3>¿Cuándo?</h3><div class="row"><input type="date" value="${E(F.fecha||'')}" onchange="F.fecha=this.value"><input type="time" value="${E(F.hora||'')}" onchange="F.hora=this.value"><input style="width:90px" inputmode="decimal" placeholder="días" value="${E(F.dias||'')}" oninput="F.dias=this.value"></div>
+  <label>Nota para el cliente</label><textarea oninput="F.nota=this.value" placeholder="Garantía, qué incluye, forma de pago…">${E(F.nota||'')}</textarea>
+  <div class="card" style="background:var(--pl)" id="ftot"></div>
+  <button class="btn a b" id="fenv" onclick="enviarF()">${F.propia?'🔗 Crear cotización y enlace':'📤 Enviar cotización'}</button>`;
+  modal(html);pintaTot()}
+function pintaTot(){const mano=F.con.reduce((a,x)=>a+(+x.imp||0),0),mt=r2(F.mat.reduce((a,m)=>a+(+m.cant||0)*(+m.pu||0),0)),y=S.yo||{},fe=F.propia?0:(y.gratis>0?0:fee(mano));
+  $('#ftot').innerHTML=`<div class="row"><span class="f1">Mano de obra</span><b class="price">${money(mano)}</b></div>${F.llevamat?`<div class="row"><span class="f1">Materiales</span><b>${money(mt)}</b></div><div class="row"><b class="f1">Total para el cliente</b><b class="big price">${money(mano+mt)}</b></div>`:`<div class="sm mut">Materiales aprox. que compra el cliente: ${money(mt)}</div>`}
+  <div class="sm" style="margin-top:6px">${F.propia?'✅ Cliente tuyo: sin comisión.':y.gratis>0?`🎁 Si te eligen, esta chamba no paga comisión (te quedan ${y.gratis}).`:`Si te eligen se descuenta de tu saldo la comisión: <b>${money(fe)}</b> (10 % de tu mano de obra). Tu saldo: ${money(y.saldo)}`}</div>`}
+async function enviarF(){F.con=F.con.filter(x=>x.n&&+x.imp>0);F.mat=F.mat.filter(m=>m.n);if(!F.con.length)return toast('Pon al menos un trabajo con su precio');
+  const b={sol:F.sol,conceptos:F.con,materiales:F.mat,llevamat:F.llevamat,fecha:F.fecha,hora:F.hora,dias:F.dias,nota:F.nota};$('#fenv').disabled=true;
+  if(F.propia){if(!(F.clinom||'').trim()){$('#fenv').disabled=false;return toast('Escribe el nombre de tu cliente')}
+    const r=await api('/propia',Object.assign(b,{clinom:F.clinom,clitel:F.clitel,titulo:F.titulo,descr:F.descr,est:F.est,oficio:F.oficio}));$('#fenv').disabled=false;if(!r.link)return;
+    const msg=`Hola ${F.clinom}, te comparto mi cotización: ${F.titulo||''}\n${r.link}\n\nPuedes aceptarla desde el enlace. — ${S.yo.nombre}`;
+    modal(`<h2>✅ Cotización lista</h2><p>Mándasela a tu cliente: la puede ver y aceptar desde el enlace, sin descargar nada.</p><div class="card sm" style="word-break:break-all">${E(r.link)}</div>${F.clitel?`<button class="btn a b" onclick="wa('${E(F.clitel)}',${JSON.stringify(msg).replace(/"/g,'&quot;')})">💬 Mandar por WhatsApp</button>`:''}<button class="btn l b" style="margin-top:8px" onclick="compartir(${JSON.stringify(msg).replace(/"/g,'&quot;')})">📤 Compartir</button><button class="btn g b" style="margin-top:8px" onclick="closeM();go('agenda')">Listo</button>`);F=null;return}
+  const r=await api('/cot',b);$('#fenv').disabled=false;
+  if(r._st==402){modal(`<h2>💰 Recarga saldo</h2><p>${E(r.error)}</p><button class="btn a b" onclick="closeM();go('saldo')">Ir a Saldo</button>`);return}
+  if(r.ok){toast('¡Cotización enviada! Te aviso si te eligen 🔔',3500);F=null;verSol(cur)}}
+
+/* ---------- TRABAJADOR: cotizar a mis clientes (sin comisión) ---------- */
+V.propia=()=>`<div class="hero"><h2>Cotiza a tus clientes</h2><p>Cotizaciones profesionales con lista de materiales y enlace para que tu cliente acepte. <b>Sin comisión.</b></p></div>
+  <div class="card"><label>¿Qué trabajo vas a cotizar?</label><textarea id="pp" placeholder="Ej. Instalar 6 contactos y 2 lámparas en una oficina">${E(S._pp||'')}</textarea>
+  <div class="row" style="margin-top:10px"><button class="mic" id="micb" onclick="voz(t=>{const x=$('#pp');x.value=(x.value?x.value+' ':'')+t;S._pp=x.value})">🎙️</button><button class="btn b f1" id="pcalc" onclick="propiaCalc()">💡 Armar cotización</button></div></div>
+  <h3>Mis cotizaciones enviadas</h3><div id="lst"></div>${pie()}`;
+V.propia_=async()=>{const r=await api('/sols?modo=mias',undefined,true);if(!r.sols)return;$('#lst').innerHTML=r.sols.filter(s=>s.origen=='propia').map(s=>`<div class="it"><div class="ic">🧾</div><div class="m"><b>${E(s.titulo)}</b><div class="sm mut">${E(s.clinom)} · ${ago(s.alta)} · ${money(s.micot.mano)}</div><span class="tag ${CEST[s.micot.estado][1]}">${CEST[s.micot.estado][0]}</span></div><button class="btn l s" onclick="reenviar('${s.micot.id}','${E(s.clinom).replace(/'/g,'')}','${E(s.clitel||'')}')">📤</button></div>`).join('')||'<div class="vacio"><span>🧾</span>Aquí verás las cotizaciones que mandes a tus clientes.</div>'};
+async function propiaCalc(){const t=$('#pp').value.trim();S._pp=t;save();if(t.length<6)return toast('Describe el trabajo');$('#pcalc').disabled=true;
+  const r=await api('/estimar',{texto:t,zona:S.yo.zona});$('#pcalc').disabled=false;if(!r.est)return;
+  F=nuevaF({est:r.est,matpor:'trabajador'},true);Object.assign(F,{titulo:r.est.titulo,descr:t,est:r.est,oficio:r.est.oficio,llevamat:true});pintaF()}
+async function reenviar(id,n,tel){const r=await api('/cot/'+id+'/link');if(!r.link)return;const msg=`Hola ${n}, te comparto mi cotización: ${r.link}`;if(tel)wa(tel,msg);else compartir(msg)}
+
+/* ---------- TRABAJADOR: agenda / mis chambas ---------- */
+V.agenda=()=>`<h2>Mis chambas</h2><div class="chips">${[['agendada','📅 Agenda'],['abierta','⏳ Cotizadas'],['hecha','✅ Terminadas']].map(o=>`<button class="chip ${(S._af||'agendada')==o[0]?'on':''}" onclick="S._af='${o[0]}';render()">${o[1]}</button>`).join('')}</div><div id="lst"><div class="vacio">Cargando…</div></div>${pie()}`;
+V.agenda_=async()=>{const r=await api('/sols?modo=mias',undefined,true);if(!r.sols){$('#lst').innerHTML='<div class="vacio"><span>📡</span>Sin conexión</div>';return}
+  const f=S._af||'agendada',L=r.sols.filter(s=>s.estado==f||(f=='abierta'&&s.estado=='abierta')).sort((a,b)=>String((a.micot&&a.micot.fecha)||'').localeCompare(String((b.micot&&b.micot.fecha)||'')));
+  $('#lst').innerHTML=L.map(s=>`<div class="it" onclick="verSol('${s.id}')"><div class="ic">${s.origen=='propia'?'🧾':ofE(s.oficio)}</div><div class="m"><b>${E(s.titulo)}</b><div class="sm mut">${E(s.clinom||'')} · ${E(s.zona||'')}</div><div style="margin-top:4px"><span class="tag ${CEST[s.micot.estado][1]}">${CEST[s.micot.estado][0]}</span> <span class="tag">${money(s.micot.mano)}</span>${s.cuando?` <span class="tag g">${E(s.cuando)}</span>`:''}</div></div></div>`).join('')||`<div class="vacio"><span>${f=='agendada'?'📅':f=='abierta'?'⏳':'✅'}</span>${f=='agendada'?'No tienes chambas agendadas.':f=='abierta'?'No tienes cotizaciones pendientes.':'Aún no terminas chambas.'}</div>`};
+
+/* ---------- TRABAJADOR: saldo ---------- */
+V.saldo=()=>{const y=S.yo||{};return `<div class="card c"><div class="mut">Tu saldo</div><div class="sal">${money(y.saldo)}</div><span id="sgr">${y.gratis>0?`<span class="tag a">🎁 ${y.gratis} chamba${y.gratis==1?'':'s'} sin comisión</span>`:''}</span>
+  <p class="sm mut">Solo pagas cuando consigues una chamba por AuxiliArpp: 10 % de tu mano de obra (mínimo $15, máximo $200). Las cotizaciones a tus propios clientes no pagan.</p></div>
+  <h3>Recargar con Mercado Pago</h3><div class="row wrap">${[100,200,300,500,1000].map(m=>`<button class="btn ${m==200?'a':'l'} f1" style="min-width:90px" onclick="recargar(${m})">${money(m)}</button>`).join('')}</div><p class="sm mut">Tarjeta, OXXO, SPEI o saldo de Mercado Pago. Se acredita solo en cuanto se confirma el pago.</p>
+  <h3>Movimientos</h3><div id="lst"></div>${pie()}`};
+V.saldo_=async()=>{const r=await api('/movs',undefined,true);if(!r.movs)return;S.yo=r.yo;save();$('.sal')&&($('.sal').textContent=money(r.yo.saldo));$('#sgr')&&($('#sgr').innerHTML=r.yo.gratis>0?`<span class="tag a">🎁 ${r.yo.gratis} chamba${r.yo.gratis==1?'':'s'} sin comisión</span>`:'');
+  $('#lst').innerHTML=r.movs.map(m=>`<div class="it"><div class="ic">${m.tipo=='recarga'?'💰':m.tipo=='gratis'?'🎁':m.tipo=='ajuste'?'🛠️':'🧾'}</div><div class="m"><b>${E(m.t)}</b><div class="sm mut">${fdt(m.ts)}</div></div><b style="color:${m.monto>=0?'var(--ok)':'var(--red)'}">${m.tipo=='gratis'?'Gratis':(m.monto>=0?'+':'')+money(m.monto)}</b></div>`).join('')||'<div class="vacio">Sin movimientos aún.</div>'};
+async function recargar(m){const r=await api('/recargar',{monto:m});if(r.url){abrir(r.url);toast('Al terminar de pagar regresa a AuxiliArpp: tu saldo se actualiza solo.',5000)}}
+
+/* ---------- PERFIL (los dos modos) ---------- */
+V.perfil=()=>{const y=S.yo||{},trab=S.modo=='trab',tl=SRV+'/t/'+y.cod;
+  return `<div class="card"><div class="row"><label for="ff" style="margin:0">${y.foto?`<img class="av" src="${E(y.foto)}">`:`<div class="av">📷</div>`}</label><input type="file" id="ff" accept="image/*" style="display:none" onchange="foto(this)"><div class="f1"><b style="font-size:18px">${E(y.nombre)} ${y.verif?'✅':''}</b><div class="sm mut">Código: <b>${E(y.cod)}</b> · ${y.ncal?'★ '+y.cal+` (${y.ncal})`:'sin calificaciones'}</div></div></div>
+  <label>Nombre</label><input id="yn" value="${E(y.nombre)}"><label>WhatsApp</label><input id="yt" inputmode="tel" value="${E(y.tel)}">
+  <label>Negocio o nombre comercial (opcional)</label><input id="yg" value="${E(y.neg||'')}" placeholder="Ej. Electro Bajío">
+  <label>Municipio</label><div class="row"><input id="yz" class="f1" value="${E(y.zona)}"><button class="btn l s" onclick="ubicar(z=>{S.yo.lat=z.lat;S.yo.lng=z.lng;toast('Ubicación aproximada actualizada ✔')})">📍</button></div>
+  ${trab?`<label>¿Qué oficios haces? (hasta 6)</label><div class="chips wrap" style="flex-wrap:wrap">${OF.map(o=>`<button class="chip ${(y.oficios||[]).includes(o[0])?'on':''}" onclick="togOf('${o[0]}')">${o[2]} ${o[1]}</button>`).join('')}</div>
+  <label>¿Hasta qué distancia vas? (km)</label><input id="yr" inputmode="numeric" value="${E(y.radio||25)}">
+  <label>Sobre ti (experiencia, garantía, herramientas)</label><textarea id="yb">${E(y.bio||'')}</textarea>`:''}
+  <button class="btn b" style="margin-top:12px" onclick="guardaPerfil()">Guardar</button></div>
+  ${trab?`<div class="card"><h3 style="margin-top:0">🪪 Tu tarjeta digital</h3><p class="sm mut">Compártela en tus estados, grupos y redes: muestra tus oficios y calificaciones, y tus clientes pueden pedirte chamba.</p><button class="btn a b" onclick="compartir('🛠️ ${E(y.nombre).replace(/'/g,'')} · ${(y.oficios||[]).map(ofN).join(', ')}\\nCotiza conmigo en AuxiliArpp: ${tl}')">📤 Compartir mi tarjeta</button><button class="btn l b" style="margin-top:8px" onclick="abrir('${tl}')">Ver mi tarjeta</button></div>
+  <div class="card"><h3 style="margin-top:0">🤝 Negocios que te mandan chambas</h3><div id="neg" class="sm mut">Cargando…</div></div>`:''}
+  <div class="card"><h3 style="margin-top:0">ℹ️ Acerca de</h3><div class="row"><svg viewBox="0 0 64 64" width="54" height="54">${LOGO}</svg><div class="f1"><b>AuxiliArpp by INFPRO</b><div class="sm mut">versión ${VER}</div></div></div>
+  <p class="sm">Chambas y oficios con precio claro: quien necesita un trabajo sabe cuánto cuesta y qué materiales hacen falta; quien trabaja recibe chambas cerca y cotiza como profesional.</p>
+  <p class="sm mut">INFPRO no cobra ni retiene el pago de las chambas: el cliente le paga directo al trabajador. El trabajador paga una comisión de su saldo solo por las chambas que consigue en AuxiliArpp.</p>
+  <p class="sm"><b>INF</b><b style="color:#c1121f">PRO</b> · Informática Profesional<br>Villas de la Estancia, Apaseo el Grande, Guanajuato, México<br>WhatsApp 417 290 2145 · iinfpromx@outlook.com<br>infpromx.blogspot.com · facebook.com/iinfpromx</p>
+  <button class="btn g s" onclick="salir()">Cerrar sesión en este teléfono</button></div>${pie()}`};
+V.perfil_=async()=>{if(S.modo!='trab')return;const r=await api('/vinculos',undefined,true);if(!r.negocios||!$('#neg'))return;
+  $('#neg').innerHTML=r.negocios.map(n=>`<div class="row" style="margin:6px 0"><span class="f1"><b>${E(n.nombre)}</b> <span class="tag ${n.estado=='ok'?'ok':'a'}">${n.estado=='ok'?'enlazado':'te invita'}</span></span>${n.estado=='pendiente'?`<button class="btn s" onclick="respV('${n.id}',1)">Aceptar</button><button class="btn g s" onclick="respV('${n.id}',0)">No</button>`:`<button class="btn g s" onclick="respV('${n.id}',-1)">Quitar</button>`}</div>`).join('')||'Cuando un negocio (por ejemplo con ControlApp) te agregue como trabajador de confianza, te aparecerá aquí. Dale tu código: <b>'+E(S.yo.cod)+'</b>'};
+async function respV(id,si){if(si<0)await api('/vinculo',{quitar:id});else await api('/vinculo',{dueno:id,si:!!si});render()}
+function togOf(k){const y=S.yo;y.oficios=y.oficios||[];const i=y.oficios.indexOf(k);if(i>=0)y.oficios.splice(i,1);else if(y.oficios.length<6)y.oficios.push(k);else return toast('Máximo 6 oficios');
+  const g=id=>$(id)&&$(id).value;Object.assign(y,{nombre:g('#yn'),tel:g('#yt'),neg:g('#yg'),zona:g('#yz'),bio:g('#yb'),radio:g('#yr')});render()}
+async function guardaPerfil(){const y=S.yo,g=id=>$(id)?$(id).value:undefined;
+  const r=await api('/perfil',{nombre:g('#yn'),tel:g('#yt'),neg:g('#yg'),zona:g('#yz'),bio:g('#yb'),radio:g('#yr'),oficios:S.modo=='trab'?y.oficios:undefined,lat:y.lat,lng:y.lng,rol:S.modo=='trab'?'ambos':undefined});
+  if(r.yo){S.yo=r.yo;save();toast('Perfil guardado ✔');if(S.modo=='trab'&&r.yo.oficios.length&&tab=='perfil')setTimeout(()=>go('bolsa'),600)}}
+function foto(inp){const f=inp.files&&inp.files[0];if(!f)return;const im=new Image(),u=URL.createObjectURL(f);im.onload=async()=>{const c=document.createElement('canvas'),k=Math.min(1,256/Math.max(im.width,im.height));c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+  const d=c.toDataURL('image/jpeg',.8);URL.revokeObjectURL(u);const r=await api('/perfil',{foto:d});if(r.yo){S.yo=r.yo;save();render();toast('Foto actualizada ✔')}};im.src=u}
+function salir(){if(!confirm('Para volver a entrar con esta cuenta necesitas este mismo teléfono. ¿Cerrar sesión?'))return;localStorage.removeItem('auxiliarpp');S={};$('#app').innerHTML='';render()}
+
+/* =====================================================================
+   AVISOS (cada 30 s con la app abierta; Android también revisa en segundo plano)
+   ===================================================================== */
+async function revisar(){if(!S.id)return;const r=await api('/pend?desde='+(S.vto||0),undefined,true);if(!r.ahora)return;
+  if(r.yo){S.yo=r.yo}const nuevos=(r.eventos||[]).filter(e=>e.ts>(S.vto||0));S.vto=r.ahora;save();
+  if(r.nuevas&&S.modo=='trab'){badges.bolsa=(badges.bolsa||0)+r.nuevas;if(A&&A.aviso)A.aviso('AuxiliArpp',`${r.nuevas} chamba${r.nuevas>1?'s':''} nueva${r.nuevas>1?'s':''} cerca de ti`)}
+  for(const e of nuevos.slice(0,3)){toast(e.t,4000);if(A&&A.aviso)A.aviso('AuxiliArpp',e.t)}
+  if(nuevos.length){const k=S.modo=='trab'?'agenda':'mis';badges[k]=(badges[k]||0)+nuevos.length}
+  if(nuevos.length||r.nuevas){if($('#m').style.display=='flex'&&cur&&nuevos.some(e=>e.ref==cur))verSol(cur);else if($('#nav'))$('#nav').innerHTML=TABS().map(t=>`<button class="${t[0]==tab?'on':''}" onclick="go('${t[0]}')"><span>${t[1]}</span>${t[2]}${badges[t[0]]?`<i class="bd">${badges[t[0]]}</i>`:''}</button>`).join('')}}
+setInterval(revisar,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)revisar()});
+window.back=()=>{if($('#m').style.display=='flex'){closeM();return true}return false};
+if(A&&A.sesion&&S.id)try{A.sesion(SRV,S.id+'.'+S.tok)}catch(e){}
+render();revisar();api('/vinculos',undefined,true).then(r=>{if(r.trabajadores)cache.vinc=r});
+</script>
+<script>/* INFPRO · gestos: la pantalla sigue al dedo al deslizar a izquierda/derecha */
+(function(){let sx=0,sy=0,sw=0,dg=0,dxx=0;const MAIN=()=>document.getElementById('main'),
+ modal=()=>{const m=document.getElementById('m');return !!(m&&m.style.display=='flex')},
+ hscroll=t=>{for(let e=t;e&&e!==document.body;e=e.parentElement){try{const cs=getComputedStyle(e);if(e.scrollWidth>e.clientWidth+4&&/(auto|scroll)/.test(cs.overflowX))return true}catch(x){}}return false},
+ skip=t=>{try{return !!t.closest('input,textarea,select,.chips')||hscroll(t)}catch(e){return false}},
+ next=d=>{const L=TABS(),i=L.findIndex(t=>t[0]==tab)+d;return i<0||i>=L.length?null:L[i][0]};
+document.addEventListener('touchstart',e=>{dg=0;dxx=0;if(e.touches.length!=1||sw||modal()||skip(e.target)||!S.id){dg=-1;return}sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+document.addEventListener('touchmove',e=>{if(dg<0)return;const dx=e.touches[0].clientX-sx,dy=e.touches[0].clientY-sy;
+ if(!dg){if(Math.abs(dx)>14&&Math.abs(dx)>Math.abs(dy)*1.3)dg=1;else if(Math.abs(dy)>14){dg=-1;return}else return}
+ const m=MAIN();if(!m)return;dxx=dx;const k=next(dx<0?1:-1)?1:.25;m.style.transition='none';m.style.transform='translateX('+(dx*k)+'px)';m.style.opacity=String(Math.max(.4,1-Math.abs(dx*k)/600))},{passive:true});
+const back=()=>{const m=MAIN();if(!m)return;m.style.transition='transform .18s ease,opacity .18s ease';m.style.transform='translateX(0)';m.style.opacity='1';setTimeout(()=>{m.style.transition='';m.style.transform='';m.style.opacity=''},200)};
+document.addEventListener('touchcancel',()=>{if(dg==1)back();dg=0},{passive:true});
+document.addEventListener('touchend',()=>{if(dg!=1){dg=0;return}dg=0;const m=MAIN(),dx=dxx,W=innerWidth,n=next(dx<0?1:-1);
+ if(!m)return;if(!n||Math.abs(dx)<Math.min(110,W*.28)){back();return}
+ sw=1;m.style.transition='transform .14s ease-in,opacity .14s ease-in';m.style.transform='translateX('+(dx<0?-W:W)+'px)';m.style.opacity='0';
+ setTimeout(()=>{go(n);const m2=MAIN();m2.style.transition='none';m2.style.transform='translateX('+(dx<0?W*.5:-W*.5)+'px)';m2.style.opacity='0';void m2.offsetWidth;m2.style.transition='transform .2s ease-out,opacity .2s ease-out';m2.style.transform='translateX(0)';m2.style.opacity='1';setTimeout(()=>{m2.style.transition='';m2.style.transform='';m2.style.opacity='';sw=0},230)},140)},{passive:true});
+})();</script>
+</body></html>

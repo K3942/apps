@@ -1,0 +1,86 @@
+<section class="page-hero circuit"><div class="wrap">
+<div class="kicker">Nueva app · chambas y oficios</div>
+<h1>Auxili<span class="red">Arpp</span>: el trabajo que necesitas, con precio claro</h1>
+<p class="lead">Describe lo que necesitas (hasta por voz) y AuxiliArpp te dice cuánto cuesta más o menos y qué materiales hacen falta. Trabajadores de tu zona te mandan su cotización y tú eliges. Si sabes un oficio, recibe chambas cerca de ti y cotiza como profesional.</p>
+</div></section>
+<section class="services"><div class="wrap" id="auxp">
+<style>
+#auxp .ax-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:18px 0}
+#auxp div.ax-c{background:#111a19;border:1px solid #1f4a45;border-radius:18px;padding:18px;color:#e8f1f0}
+#auxp div.ax-c h3{margin:0 0 6px;font-size:19px;color:#fff}#auxp div.ax-c p{margin:0;color:#b9cbc8;font-size:14.5px;line-height:1.45}
+#auxp .ax-em{font-size:30px;display:block;margin-bottom:6px}
+#auxp .ax-btn{display:inline-block;border:0;border-radius:12px;padding:12px 18px;font-weight:800;text-decoration:none;cursor:pointer;margin:6px 6px 0 0;font-size:15px}
+#auxp .ax-p{background:#00897B;color:#fff}#auxp .ax-a{background:#FFB300;color:#1a1a1a}#auxp .ax-n{background:#26302f;color:#e8f1f0}
+#auxp div.ax-form{background:#0f1716;border:2px solid #00897B;border-radius:20px;padding:18px;margin:22px 0}
+#auxp .ax-form label{display:block;font-size:13px;font-weight:700;color:#80cbc4;margin:12px 0 4px}
+#auxp .ax-form input,#auxp .ax-form textarea,#auxp .ax-form select{width:100%;box-sizing:border-box;border:1px solid #2e5752;border-radius:12px;background:#fff;color:#111;padding:11px 12px;font-size:15px}
+#auxp .ax-form textarea{min-height:90px}
+#auxp div.ax-est{background:#132826;border-radius:14px;padding:14px;margin-top:12px;color:#e8f1f0}
+#auxp table.ax-t{width:100%;border-collapse:collapse;font-size:14px}#auxp .ax-t td{padding:6px 2px;border-bottom:1px solid #1f4a45;color:#e8f1f0}#auxp .ax-t td.n{text-align:right;white-space:nowrap}
+#auxp .ax-big{font-size:24px;font-weight:900;color:#FFB300}
+#auxp div.ax-it{display:flex;gap:10px;align-items:center;background:#111a19;border:1px solid #1f4a45;border-radius:14px;padding:12px;margin:8px 0;color:#e8f1f0}
+#auxp .ax-it b{display:block;color:#fff}#auxp .ax-it small{color:#9fb8b4}#auxp .ax-tag{display:inline-block;background:#0b4f47;color:#b2dfdb;border-radius:20px;padding:3px 9px;font-size:12px;margin:3px 4px 0 0}
+#auxp .ax-num{display:flex;gap:14px;flex-wrap:wrap;margin:14px 0}#auxp .ax-num div{flex:1;min-width:120px;background:#111a19;border:1px solid #1f4a45;border-radius:14px;padding:12px;text-align:center;color:#9fb8b4;font-size:13px}#auxp .ax-num b{display:block;font-size:26px;color:#FFB300}
+#auxp .ax-ok{background:#0b4f47;border-radius:14px;padding:14px;margin-top:12px;color:#fff}
+</style>
+
+<div class="ax-g">
+<div class="ax-c"><span class="ax-em">🙋</span><h3>Necesito a alguien</h3><p>Plomero, electricista, pintor, albañil, técnico en cámaras, aire acondicionado y más. Describe tu chamba, conoce el precio aproximado y la lista de materiales, recibe cotizaciones y elige. <b>Gratis para quien contrata.</b></p></div>
+<div class="ax-c"><span class="ax-em">🛠️</span><h3>Ofrezco mi oficio</h3><p>Recibe chambas cerca de ti, cotiza con precios de referencia y lleva tu agenda. Manda cotizaciones profesionales a tus propios clientes con un enlace. <b>Tus primeras 3 chambas no pagan comisión.</b></p></div>
+<div class="ax-c"><span class="ax-em">💡</span><h3>Precio claro antes de contratar</h3><p>La app analiza lo que describes y arma la lista de materiales con precios aproximados, para que sepas si compras tú el material o lo lleva el trabajador y solo pagues la mano de obra.</p></div>
+<div class="ax-c"><span class="ax-em">🔒</span><h3>Seguro para los dos</h3><p>Tu teléfono y tu dirección solo los ve la persona con la que cierras el trato. Calificaciones de ambos lados. El pago de la chamba es directo entre cliente y trabajador.</p></div>
+</div>
+
+<div class="ax-num" id="ax-tot"></div>
+
+<div class="ax-form" id="pedir">
+<h2 style="margin:0 0 4px;color:#fff">🙋 Pide una chamba sin descargar nada</h2>
+<p style="margin:0;color:#b9cbc8">Escribe lo que necesitas y te decimos cuánto cuesta aproximadamente. Si te convence, publícalo y los trabajadores de tu zona te mandan su cotización.</p>
+<label>¿Qué necesitas?</label><textarea id="ax-d" placeholder="Ej. Se me tapó el drenaje de la cocina / Quiero pintar 2 cuartos de 4 x 5 metros / Instalar 4 cámaras afuera de mi casa"></textarea>
+<button class="ax-btn ax-p" id="ax-calc" type="button">💡 Calcular precio y materiales</button>
+<div id="ax-res"></div>
+</div>
+
+<h2 style="color:#fff">🔎 Chambas recientes en la bolsa</h2>
+<p style="color:#b9cbc8">¿Sabes hacer alguno de estos trabajos? Descarga AuxiliArpp, activa <b>Ofrezco mi oficio</b> y manda tu cotización.</p>
+<div id="ax-bolsa"><p style="color:#9fb8b4">Cargando…</p></div>
+
+<h2 style="color:#fff">⭐ Trabajadores en AuxiliArpp</h2><div id="ax-trab"></div>
+
+<div class="ax-c" style="margin:22px 0" id="descargar"><h3>📲 Descarga AuxiliArpp</h3><p>Una sola app con los dos modos. Para trabajadores: solo pagas el 10 % de tu mano de obra (mínimo $15, máximo $200) de tu saldo cuando consigues una chamba por AuxiliArpp; tus primeras 3 chambas y las cotizaciones a tus propios clientes no pagan.</p>
+<a class="ax-btn ax-a" id="ax-apk" href="https://wa.me/524172902145?text=Hola%20INFPRO%2C%20quiero%20descargar%20AuxiliArpp%20para%20Android">Descargar APK (Android)</a><a class="ax-btn ax-n" href="https://k3942.github.io/apps/auxiliarpp/">iOS</a></div>
+
+<p style="color:#9fb8b4;font-size:12.5px">AuxiliArpp by INFPRO · INFPRO no cobra ni retiene el pago de las chambas: el cliente le paga directo al trabajador. Los precios que muestra la app son referencias aproximadas; el precio final lo pone cada trabajador.</p>
+<script>
+(function(){
+var S='https://infpro-cobros.kudekmusik.workers.dev/aux',W=document.getElementById('auxp');
+var E=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var M=function(n){return '$'+(+n||0).toLocaleString('es-MX',{maximumFractionDigits:0})};
+var OF={electricidad:'\u26a1',plomeria:'\ud83d\udeb0',albanileria:'\ud83e\uddf1',pintura:'\ud83c\udfa8',impermeabilizacion:'\u2614',tablaroca:'\ud83d\udcd0',carpinteria:'\ud83e\ude9a',herreria:'\ud83d\udd25',cctv:'\ud83d\udcf9',computo:'\ud83d\udcbb',clima:'\u2744\ufe0f',electrodomesticos:'\ud83d\udd0c',cerrajeria:'\ud83d\udd11',jardineria:'\ud83c\udf3f',limpieza:'\ud83e\uddfd',fletes:'\ud83d\ude9a',mecanica:'\ud83d\udd27',otros:'\ud83d\udee0\ufe0f'};
+var est=null;
+function post(p,b){return fetch(S+p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json()})}
+function $(id){return document.getElementById(id)}
+$('ax-calc').onclick=function(){var t=$('ax-d').value.trim();if(t.length<6){alert('Cu\u00e9ntanos un poco m\u00e1s de lo que necesitas');return}
+ this.disabled=true;this.textContent='Calculando\u2026';var b=this;
+ post('/estimar',{texto:t}).then(function(j){b.disabled=false;b.textContent='\ud83d\udca1 Calcular precio y materiales';if(!j.est){alert(j.error||'Intenta de nuevo');return}est=j.est;pinta()}).catch(function(){b.disabled=false;b.textContent='\ud83d\udca1 Calcular precio y materiales';alert('Sin conexi\u00f3n')})};
+function pinta(){var e=est,h='<div class="ax-est"><b style="font-size:17px">'+(OF[e.oficio]||'')+' '+E(e.titulo)+'</b><table class="ax-t">';
+ e.conceptos.forEach(function(c){h+='<tr><td>'+E(c.n)+' <small style="color:#9fb8b4">'+E(c.cant)+' '+E(c.u)+'</small></td><td class="n">'+M(c.mo_min)+' \u2013 '+M(c.mo_max)+'</td></tr>'});
+ h+='</table>';if(e.materiales.length){h+='<p style="margin:10px 0 4px;color:#80cbc4"><b>\ud83e\uddf0 Materiales aprox. '+M(e.mat_total)+'</b></p><table class="ax-t">';e.materiales.forEach(function(m){h+='<tr><td>'+E(m.n)+'</td><td class="n">'+E(m.cant)+' '+E(m.u)+'</td><td class="n">'+M(m.imp)+'</td></tr>'});h+='</table>'}
+ h+='<p style="margin:10px 0 0">Total aproximado: <span class="ax-big">'+M(e.total.min)+' \u2013 '+M(e.total.max)+'</span></p><p style="font-size:12px;color:#9fb8b4;margin:4px 0 0">'+E(e.aviso)+'</p>';
+ if(e.preguntas&&e.preguntas.length)h+='<p style="font-size:13px;color:#FFB300;margin:8px 0 0">'+e.preguntas.map(E).join('<br>')+'</p>';
+ h+='</div><label>\u00bfQui\u00e9n pone los materiales?</label><select id="ax-m"><option value="decidir">Que me recomiende el trabajador</option><option value="cliente">Yo los compro</option><option value="trabajador">Que los lleve el trabajador</option></select>'+
+ '<label>Tu nombre</label><input id="ax-n"><label>Tu WhatsApp (10 d\u00edgitos; solo lo ve el trabajador que elijas)</label><input id="ax-t" inputmode="tel"><label>Tu municipio</label><input id="ax-z" placeholder="Ej. Celaya, Gto"><label>\u00bfPara cu\u00e1ndo?</label><input id="ax-w" placeholder="Ej. este s\u00e1bado">'+
+ '<button class="ax-btn ax-a" id="ax-pub" type="button">\ud83d\udce2 Pedir cotizaciones</button>';
+ $('ax-res').innerHTML=h;$('ax-pub').onclick=publicar}
+function publicar(){var b=this,d={descr:$('ax-d').value,est:est,oficio:est.oficio,matpor:$('ax-m').value,nombre:$('ax-n').value,tel:$('ax-t').value,zona:$('ax-z').value,cuando:$('ax-w').value};
+ if(!d.nombre||String(d.tel).replace(/\D/g,'').length<10||!d.zona){alert('Escribe tu nombre, tu WhatsApp a 10 d\u00edgitos y tu municipio');return}
+ b.disabled=true;post('/web/solicitud',d).then(function(j){b.disabled=false;if(!j.link){alert(j.error||'Intenta de nuevo');return}
+  $('ax-res').innerHTML='<div class="ax-ok"><b style="font-size:18px">\u2705 \u00a1Listo! Ya est\u00e1 en la bolsa.</b><p>Guarda este enlace: ah\u00ed ver\u00e1s las cotizaciones de los trabajadores y podr\u00e1s elegir.</p><p style="word-break:break-all"><a href="'+E(j.link)+'" style="color:#FFB300">'+E(j.link)+'</a></p><a class="ax-btn ax-a" href="https://wa.me/?text='+encodeURIComponent('Mi enlace de AuxiliArpp: '+j.link)+'">Guardarlo en mi WhatsApp</a></div>'})}
+fetch(S+'/bolsa').then(function(r){return r.json()}).then(function(j){
+ var t=j.totales||{};$('ax-tot').innerHTML='<div><b>'+(t.trabajadores||0)+'</b>trabajadores</div><div><b>'+(j.sols||[]).length+'</b>chambas abiertas</div><div><b>'+(t.chambas||0)+'</b>chambas cerradas</div>';
+ $('ax-bolsa').innerHTML=(j.sols||[]).slice(0,12).map(function(s){return '<div class="ax-it"><span style="font-size:26px">'+(OF[s.oficio]||'')+'</span><div style="flex:1"><b>'+E(s.titulo)+'</b><small>'+E(s.zona||'')+(s.mo?' \u00b7 ref. '+M(s.mo.min)+'\u2013'+M(s.mo.max):'')+' \u00b7 '+s.ncot+' cotizaci\u00f3n'+(s.ncot==1?'':'es')+'</small></div><a class="ax-btn ax-n" href="'+S+'/s/'+E(s.id)+'">Ver</a></div>'}).join('')||'<p style="color:#9fb8b4">S\u00e9 de los primeros: pide tu chamba arriba o registra tu oficio en la app.</p>';
+ $('ax-trab').innerHTML=(j.trabajadores||[]).slice(0,12).map(function(p){return '<div class="ax-it"><span style="font-size:26px">'+(OF[(p.oficios||[])[0]]||'\ud83d\udee0\ufe0f')+'</span><div style="flex:1"><b>'+E(p.nombre)+(p.verif?' \u2705':'')+'</b><small>'+E(p.zona||'')+(p.ncal?' \u00b7 \u2605 '+p.cal+' ('+p.ncal+')':'')+'</small><div>'+(p.oficios||[]).map(function(o){return '<span class="ax-tag">'+(OF[o]||'')+' '+E(o)+'</span>'}).join('')+'</div></div><a class="ax-btn ax-n" href="'+S+'/t/'+E(p.cod)+'">Tarjeta</a></div>'}).join('')||'<p style="color:#9fb8b4">\u00bfSabes un oficio? S\u00e9 de los primeros trabajadores de tu zona.</p>'
+}).catch(function(){$('ax-bolsa').innerHTML='<p style="color:#9fb8b4">No se pudo cargar la bolsa.</p>'});
+})();
+</script>
+</div></section>
