@@ -206,7 +206,7 @@ details summary{cursor:pointer}
    capacidad, sincronización entre equipos CheckApp y respaldo.
    ===================================================================== */
 const A=window.Android,LK=window.Android||window.WinLink,$=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const APP='CheckApp',MOD='checkapp',VER='2.2';
+const APP='CheckApp',MOD='checkapp',VER='2.3';
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const today=()=>iso(new Date());
 const fdate=d=>d?new Date(d+'T12:00').toLocaleDateString('es-MX',{weekday:'short',day:'2-digit',month:'short',year:'numeric'}).replace(/\./g,''):'';
@@ -6127,5 +6127,44 @@ document.addEventListener('touchend',()=>{if(dg!=1){dg=0;return}dg=0;const m=MAI
  sw=1;m.style.transition='transform .14s ease-in,opacity .14s ease-in';m.style.transform='translateX('+(dx<0?-W:W)+'px)';m.style.opacity='0';
  setTimeout(()=>{try{go(n)}catch(e){}const m2=MAIN();if(!m2){sw=0;return}m2.style.transition='none';m2.style.transform='translateX('+(dx<0?W*.5:-W*.5)+'px)';m2.style.opacity='0';void m2.offsetWidth;m2.style.transition='transform .2s ease-out,opacity .2s ease-out';m2.style.transform='translateX(0)';m2.style.opacity='1';setTimeout(()=>{m2.style.transition='';m2.style.transform='';m2.style.opacity='';sw=0},230)},140)},{passive:true});
 })();</script>
+
+<script>
+/* ===================== ASISTENCIA POR INTERNET · CheckApp (INFPRO) =====================
+   El reloj manda su asistencia (la misma que va por WiFi a ContApp) cifrada con el código
+   que le da el contador. Sirve para relojes de otras sucursales o de clientes del despacho. */
+const NZ_SRV='https://infpro-cobros.kudekmusik.workers.dev/bz';
+let _nzB=0;
+async function nzReq(p,b){const req={url:NZ_SRV+p,method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})};let r;
+ if(window.WinLink&&WinLink.http){try{r=await WinLink.http(req)}catch(e){r={status:0,error:String(e)}}}
+ else{try{const x=await fetch(req.url,{method:'POST',headers:req.headers,body:req.body});r={status:x.status,body:await x.text()}}catch(e){r={status:0,error:String(e)}}}
+ if(!r||!r.status)throw new Error('Sin conexión a internet');let j={};try{j=JSON.parse(r.body||'{}')}catch(e){j={error:'Respuesta inválida del servidor'}}j._st=r.status;return j}
+const nzNorm=c=>String(c||'').replace(/[^A-Z0-9]/gi,'').toUpperCase();
+const nzFmt=c=>nzNorm(c).replace(/(.{4})(?=.)/g,'$1-');
+async function nzSha(t){const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+const nzAddr=async(k,code)=>(await nzSha('nbz-'+k+'|'+nzNorm(code))).slice(0,40);
+const nzHash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return String(h>>>0)};
+async function nzPut(a,str){const MAX=1400000;if(str.length<=MAX)return nzReq('/put',{a,blob:str});const n=Math.ceil(str.length/MAX);if(n>60)return{error:'Paquete demasiado grande'};
+ for(let i=0;i<n;i++){const r=await nzReq('/put',{a:a+'.'+i,blob:str.slice(i*MAX,(i+1)*MAX)});if(!r.ok)return r}return nzReq('/put',{a,blob:'#PARTS:'+n})}
+const nzB64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)};
+const _nzk={};
+async function nzCkey(code){const k=nzNorm(code);if(_nzk[k])return _nzk[k];const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(k),'PBKDF2',false,['deriveKey']);
+ return _nzk[k]=await crypto.subtle.deriveKey({name:'PBKDF2',salt:new TextEncoder().encode('checkapp-bz'),iterations:120000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+/* mismo formato que usa ContApp: gzip + AES-GCM, {iv, ct} en base64 */
+async function nzSeal(key,obj){const iv=crypto.getRandomValues(new Uint8Array(12)),raw=new TextEncoder().encode(JSON.stringify(obj));
+ const z=await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer();
+ return{iv:nzB64(iv),ct:nzB64(new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,z)))}}
+async function nzSend(force){const N=D.netc;if(_nzB||!N||!N.code||N.off)return;_nzB=1;try{
+  const P=central(),h=nzHash(JSON.stringify([P.biz,P.emps,P.days]));
+  if(!force&&h===N.h&&Date.now()-(N.ts||0)<6*36e5)return;
+  const r=await nzPut(await nzAddr('c',N.code),JSON.stringify(await nzSeal(await nzCkey(N.code),P)));
+  if(r.ok){N.h=h;N.ts=Date.now();N.st=''}else N.st=r._st==404?'Tu contador aún no da de alta este código en ContApp (o lo quitó).':(r.msg||r.error||'No se pudo enviar');
+ }catch(e){N.st=String(e.message||e)}finally{_nzB=0}try{await kv('put','d',D)}catch(e){}}
+function nzCard(){const N=D.netc;return`<div class="card blk"><b>🌐 Asistencia por internet</b><p class=mut style="margin:4px 0">Manda la asistencia de este reloj a la <b>ContApp</b> de tu contador o de tu oficina aunque no estén en la misma WiFi. Viaja cifrada con el código que te dan.</p>
+ ${N&&N.code?`<p class=mut style="margin:4px 0">Código: <b>${E(N.code)}</b><br>${N.off?'⏸️ Pausado':N.st?'<span style="color:#c62828">⚠️ '+E(N.st)+'</span>':N.ts?'✅ Última vez enviada: '+new Date(N.ts).toLocaleString('es-MX'):'Enviando…'}</p><div class=row><button class="btn s" onclick="nzSend(true).then(()=>{toast(D.netc.st?D.netc.st:'Asistencia enviada ✔');render()})">📤 Enviar ahora</button><button class="btn s l" onclick="D.netc.off=!D.netc.off;save();render()">${N.off?'▶️ Activar':'⏸️ Pausar'}</button><button class="btn s r" onclick="ask('¿Quitar el envío por internet?',()=>{delete D.netc;save();render()})">Quitar</button></div>`
+ :`<label>Código del reloj (te lo da tu contador)</label><input id=nzc placeholder="XXXX-XXXX-XXXX" autocapitalize=characters style="font:700 20px ui-monospace,monospace;letter-spacing:2px;text-align:center"><div class=ctr><button class=btn onclick="nzSet()">🌐 Activar</button></div>`}</div>`}
+async function nzSet(){const c=nzNorm($('#nzc').value);if(c.length!=12)return toast('Escribe el código completo (12 letras y números)');D.netc={code:nzFmt(c),ts:0};await save();toast('Enviando asistencia…');await nzSend(true);render();toast(D.netc.st?D.netc.st:'Asistencia enviada ✔')}
+try{const _vc=V.cfg;V.cfg=function(){const h=_vc.apply(this,arguments),i=h.indexOf('<div class="card blk"><b>🏪');return i>0?h.slice(0,i)+nzCard()+h.slice(i):h+nzCard()}}catch(e){}
+setInterval(()=>nzSend(0),5*60000);setTimeout(()=>nzSend(0),15000);
+</script>
 
 </body></html>
