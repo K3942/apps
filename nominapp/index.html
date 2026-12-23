@@ -820,7 +820,7 @@ if (false) module.exports = { idseRow, idseCtl, suaAseg, suaMov, nomPartes, imTx
    importación de asistencias de CheckApp, tablas fiscales por año y respaldo.
    ===================================================================== */
 const A = window.Android, LK = window.Android || window.WinLink, $ = s => document.querySelector(s), E = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const APP = window.APPN || 'NominApp', MOD = 'nominapp', VER = window.TERM ? '2.1' : '1.1';
+const APP = window.APPN || 'NominApp', MOD = 'nominapp', VER = window.TERM ? '2.2' : '1.2';
 const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 const today = () => iso(new Date());
 const fdl = d => d ? new Date(d + 'T12:00').toLocaleDateString('es-MX', { day: '2-digit', month: 'short', year: 'numeric' }).replace(/\./g, '') : '';
@@ -2045,5 +2045,90 @@ document.addEventListener('touchend',()=>{if(dg!=1){dg=0;return}dg=0;const m=MAI
  sw=1;m.style.transition='transform .14s ease-in,opacity .14s ease-in';m.style.transform='translateX('+(dx<0?-W:W)+'px)';m.style.opacity='0';
  setTimeout(()=>{try{go(n)}catch(e){}const m2=MAIN();if(!m2){sw=0;return}m2.style.transition='none';m2.style.transform='translateX('+(dx<0?W*.5:-W*.5)+'px)';m2.style.opacity='0';void m2.offsetWidth;m2.style.transition='transform .2s ease-out,opacity .2s ease-out';m2.style.transform='translateX(0)';m2.style.opacity='1';setTimeout(()=>{m2.style.transition='';m2.style.transform='';m2.style.opacity='';sw=0},230)},140)},{passive:true});
 })();</script>
+
+<script>
+/* ===================== TRABAJO POR INTERNET · ContApp / NominApp (INFPRO) =====================
+   Lleva por internet los mismos paquetes que hoy viajan por WiFi, sin abrir puertos:
+   - ContApp (central) publica el paquete cifrado de cada usuario y recibe sus cambios.
+   - NominApp (terminal del despacho) trabaja desde casa con su mismo código de usuario.
+   - Los relojes CheckApp de otras sucursales mandan su asistencia con un código de reloj.
+   Todo va cifrado con el código de cada usuario o reloj: el buzón de INFPRO no puede leerlo. */
+const NZ_SRV='https://infpro-cobros.kudekmusik.workers.dev/bz';
+const nzPC=()=>!!(window.WinLink||window.NZ_ANY);
+let _nzB=0;
+async function nzReq(p,b){const req={url:NZ_SRV+p,method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})};let r;
+ if(window.WinLink&&WinLink.http){try{r=await WinLink.http(req)}catch(e){r={status:0,error:String(e)}}}
+ else{try{const x=await fetch(req.url,{method:'POST',headers:req.headers,body:req.body});r={status:x.status,body:await x.text()}}catch(e){r={status:0,error:String(e)}}}
+ if(!r||!r.status)throw new Error('Sin conexión a internet');let j={};try{j=JSON.parse(r.body||'{}')}catch(e){j={error:'Respuesta inválida del servidor'}}j._st=r.status;return j}
+const nzNorm=c=>String(c||'').replace(/[^A-Z0-9]/gi,'').toUpperCase();
+async function nzSha(t){const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+const nzAddr=async(k,code)=>(await nzSha('nbz-'+k+'|'+nzNorm(code))).slice(0,40);
+const nzHash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return String(h>>>0)};
+async function nzPut(a,str){const MAX=1400000;if(str.length<=MAX)return nzReq('/put',{a,blob:str});const n=Math.ceil(str.length/MAX);if(n>60)return{error:'Paquete demasiado grande'};
+ for(let i=0;i<n;i++){const r=await nzReq('/put',{a:a+'.'+i,blob:str.slice(i*MAX,(i+1)*MAX)});if(!r.ok)return r}return nzReq('/put',{a,blob:'#PARTS:'+n})}
+async function nzGet(as,desde){const r=await nzReq('/get',{as,desde});if(!r.ok)return r;const out=[];
+ for(const s of r.slots){if(s.a.includes('.'))continue;let blob=s.blob;const m=/^#PARTS:(\d+)$/.exec(blob);
+  if(m){const n=+m[1],ps=await nzReq('/get',{as:[...Array(n)].map((_,i)=>s.a+'.'+i),desde:0});if(!ps.ok)continue;const mp=Object.fromEntries(ps.slots.map(x=>[x.a,x.blob]));if([...Array(n)].some((_,i)=>mp[s.a+'.'+i]==null))continue;blob=[...Array(n)].map((_,i)=>mp[s.a+'.'+i]).join('')}
+  out.push({a:s.a,ts:s.ts,blob})}return{ok:1,ahora:r.ahora,slots:out,reg:r.reg||{}}}
+const _nzk={};
+async function nzCkey(code){const k=nzNorm(code);if(_nzk[k])return _nzk[k];const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(k),'PBKDF2',false,['deriveKey']);
+ return _nzk[k]=await crypto.subtle.deriveKey({name:'PBKDF2',salt:new TextEncoder().encode('checkapp-bz'),iterations:120000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+const nzFmt=c=>nzNorm(c).replace(/(.{4})(?=.)/g,'$1-');
+/* ===================== CENTRAL (ContApp) ===================== */
+function nzState(){D.net=D.net||{};const N=D.net;N.chk=N.chk||[];N.sent=N.sent||{};return N}
+async function nzAs(){const N=nzState(),L=[];for(const u of uActive().slice(0,ULIC.n||0)){if(!u.code)continue;L.push({a:await nzAddr('d',u.code),k:'d',uid:u.id},{a:await nzAddr('u',u.code),k:'u',uid:u.id})}
+ for(const c of N.chk)L.push({a:await nzAddr('c',c.code),k:'c',cid:c.id});return L}
+async function nzChkIn(c,box){if(!c||!box)return;const P=await unseal(await nzCkey(c.code),box);if(!P||P.app!='checkapp-central')return;
+ const key='net-'+c.id;D.chk=D.chk||{};D.chkMap=D.chkMap||{};const old=D.chk[key];
+ D.chk[key]={key,biz:{name:c.label+' · '+((P.biz&&P.biz.name)||'CheckApp'),rfc:(P.biz&&P.biz.rfc)||''},dev:P.dev,ts:P.ts,rx:Date.now(),from:P.from,to:P.to,emps:P.emps,days:P.days,net:1};D.chkMap[key]=c.cid;c.rx=Date.now();
+ if(!old||old.ts!=P.ts)toast('⏱️ Asistencia recibida por internet: '+c.label)}
+async function nzCentral(force){if(_nzB||TERM||!nzPC())return;const N=nzState();if(N.off)return;
+ if(!ULIC.ok){N.st='Falta la licencia de usuarios de ContApp en este equipo.';return}
+ _nzB=1;let ch=0;try{
+  const L=await nzAs(),h=nzHash(L.map(x=>x.a+x.k).join(',')+'|'+ULIC.raw);
+  if(force||h!=N.regH||Date.now()-(N.regTs||0)>6*36e5){const r=await nzReq('/reg',{lic:ULIC.raw,as:L.map(({a,k})=>({a,k}))});if(r.ok){N.regH=h;N.regTs=Date.now();N.st='';ch=1}else{N.st=r.msg||r.error||'No se pudo registrar';ch=1;return}}
+  /* bajada: el paquete cifrado de cada usuario (solo si cambió) */
+  let T={};try{T=JSON.parse(TOUT).users||{}}catch(e){}
+  if(!Object.keys(T).length&&uActive().length){try{await termRefresh();T=JSON.parse(TOUT).users||{}}catch(e){}}
+  for(const x of L.filter(x=>x.k=='d')){const box=T[x.uid];if(!box)continue;const hh=nzHash(JSON.stringify(box));if(!force&&N.sent[x.uid]===hh)continue;
+   const r=await nzPut(x.a,JSON.stringify({app:'nominapp-term',v:1,name:D.desp.name||'ContApp',users:{[x.uid]:box}}));if(r.ok){N.sent[x.uid]=hh;ch=1}}
+  /* subida: cambios de los usuarios y asistencia de los relojes */
+  const as=L.filter(x=>x.k!='d').map(x=>x.a);
+  if(as.length){const r=await nzGet(as,force?0:(N.desde||0));if(r.ok){N.desde=r.ahora-3000;ch=1;
+   for(const s of r.slots){const x=L.find(y=>y.a==s.a);if(!x)continue;try{if(x.k=='u'){const j=JSON.parse(s.blob);if(j.app=='nominterm'&&j.uid==x.uid&&j.box)await termRx(j,true)}else if(x.k=='c')await nzChkIn(N.chk.find(c=>c.id==x.cid),JSON.parse(s.blob))}catch(e){console.error(e)}}}}
+  N.ok=Date.now();
+ }catch(e){N.st=String(e.message||e);ch=1}finally{_nzB=0}
+ if(ch){try{await kv('put','d',D)}catch(e){}}}
+function nzUsersCard(){const N=nzState();return`<div class="card blk"><b>🌐 Trabajo desde casa por internet</b><p class=mut style="margin:4px 0">Tus usuarios pueden trabajar desde cualquier lugar con <b>NominApp para Windows</b>: en <b>Conectar por internet</b> escriben su mismo código de usuario. Los cambios se guardan cifrados en el buzón y esta ContApp los recibe cuando está abierta con internet.</p>
+ ${nzPC()?`<p class=mut style="margin:4px 0">${N.off?'⏸️ Pausado':N.st?'<span style="color:#c62828">⚠️ '+E(N.st)+'</span>':N.ok?'✅ Conectado · '+fdt(N.ok):'Conectando…'}</p><div class=row><button class="btn s" onclick="nzCentral(true).then(()=>{toast('Internet al día');usersView()})">🔄 Sincronizar ahora</button><button class="btn s l" onclick="nzState().off=!nzState().off;kv('put','d',D);usersView()">${N.off?'▶️ Activar':'⏸️ Pausar'}</button></div>`:'<p class=warn>El trabajo por internet se activa en ContApp para Windows.</p>'}</div>`}
+function nzChkCard(){const N=nzState(),co=id=>(D.cos.find(c=>c.id==id)||{}).name||'—';return`<div class="card blk" style="margin:8px 0"><b>🌐 Relojes por internet</b><p class=mut style="margin:4px 0">Para relojes de otras sucursales o de tus clientes que no están en tu WiFi: cada reloj manda su asistencia cifrada con su propio código.</p>
+ ${nzPC()?`${N.chk.map(c=>`<div class=row style="justify-content:space-between;margin:4px 0"><span><b>${E(c.label)}</b> · ${E(co(c.cid))}<br><small class=mut>${c.rx?'Última asistencia: '+fdt(c.rx):'Aún no manda asistencia'}</small></span><span><button class="btn s l" onclick="nzChkCode('${c.id}')">🔑 Código</button><button class="btn s r" onclick="nzChkDel('${c.id}')">✕</button></span></div>`).join('')}<div class=row><button class="btn s" onclick="nzChkNew()">➕ Reloj por internet</button></div>${N.st?`<p class=mut style="color:#c62828">⚠️ ${E(N.st)}</p>`:''}`:'<p class=warn>Los relojes por internet se reciben en ContApp para Windows.</p>'}</div>`}
+function nzChkNew(){if(!D.cos.length)return toast('Primero agrega una empresa');modal(`<h2>➕ Reloj por internet</h2><label>¿De qué empresa es?</label><select id=nzC>${D.cos.map(c=>`<option value="${c.id}">${E(c.name)}</option>`).join('')}</select><label>Nombre del reloj o sucursal</label><input id=nzL placeholder="Ej. Sucursal Celaya" maxlength=40><div class=ctr><button class="btn l" onclick="chkView()">Cancelar</button><button class=btn onclick="nzChkSave()">Crear código</button></div>`)}
+async function nzChkSave(){const l=($('#nzL').value||'').trim();if(!l)return toast('Escribe el nombre del reloj');const N=nzState(),c={id:uid(),code:ucode(),cid:$('#nzC').value,label:l.slice(0,40),ts:Date.now()};N.chk.push(c);await save();nzCentral(true);nzChkCode(c.id)}
+function nzChkCode(id){const c=nzState().chk.find(x=>x.id==id);if(!c)return;modal(`<h2>🔑 Código del reloj · ${E(c.label)}</h2><p>En el reloj <b>CheckApp</b> abre <b>Ajustes › Asistencia por internet</b> y escribe:</p><div style="font:700 24px ui-monospace,monospace;letter-spacing:2px;text-align:center;background:#f4f4f4;border-radius:12px;padding:12px;user-select:all">${E(c.code)}</div><p class=mut>El reloj manda su asistencia cifrada con este código. Compártelo solo con el encargado de ese reloj.</p><div class=row><button class="btn g" onclick="(window.waOpen||((n,t)=>window.open('https://wa.me/?text='+encodeURIComponent(t))))('','Código para mandar la asistencia de CheckApp a ${E(D.desp.name||'ContApp').replace(/'/g,'')}: ${c.code}')">💬 WhatsApp</button><button class="btn l" onclick="chkView()">Listo</button></div>`)}
+function nzChkDel(id){ask('¿Quitar este reloj por internet? Deja de recibir su asistencia.',async()=>{const N=nzState();N.chk=N.chk.filter(c=>c.id!=id);await save();nzCentral(true);chkView()})}
+/* ===================== TERMINAL (NominApp del despacho) ===================== */
+async function nzTerm(force){if(_nzB||!TERM||!nzPC()||!D.term||!D.term.net||!D.term.code)return;_nzB=1;try{const t=D.term,dA=await nzAddr('d',t.code),uA=await nzAddr('u',t.code);
+  if(t.linked){try{await outRefresh()}catch(e){}const sig=nzHash(JSON.stringify(t.out||[])+'|'+(D.cfg.dev||''));if(TBOX&&(force||sig!==t.netSig||Date.now()-(t.netPut||0)>30*6e4)){const r=await nzPut(uA,TBOX);if(r.ok){t.netSig=sig;t.netPut=Date.now()}else t.netSt=r.msg||r.error}}
+  const r=await nzGet([dA],force?0:(t.netDesde||0));
+  if(r.ok){if(r.reg&&r.reg[dA]===0)t.netSt='Tu usuario no está publicado por internet: pide a tu contador que abra ContApp (Windows) con internet.';else if(r.reg&&r.reg[dA]=='vencido')t.netSt='La licencia del despacho venció.';else t.netSt='';
+   for(const s of r.slots){window.syncRxStart();window.syncRxChunk(s.blob);await window.syncRxEnd(true)}t.netDesde=r.ahora-3000;t.netOk=Date.now()}
+ }catch(e){if(D.term)D.term.netSt=String(e.message||e)}finally{_nzB=0}try{await kv('put','d',D)}catch(e){}}
+async function nzTermLink(){const code=nzNorm($('#nz_code')&&$('#nz_code').value);if(code.length!=12)return toast('Escribe tu código de usuario completo (12 letras y números)');
+ D.term={code:nzFmt(code),u:{id:'',name:''},linked:false,out:[],net:true};$('#nz_st').textContent='Buscando tu despacho…';
+ try{const dA=await nzAddr('d',code),r=await nzGet([dA],0);if(!r.ok){$('#nz_st').textContent=r.msg||r.error;return}
+  if(!r.slots.length){delete D.term;$('#nz_st').textContent=r.reg&&r.reg[dA]==='vencido'?'La licencia del despacho venció.':'No encuentro tu usuario por internet. Pide a tu contador que abra ContApp en su PC con internet (ahí se publica tu usuario) y vuelve a intentar.';return}
+  window.syncRxStart();window.syncRxChunk(r.slots[0].blob);await window.syncRxEnd(false);
+  if(D.term&&D.term.linked){D.term.net=true;D.term.netDesde=r.ahora-3000;await kv('put','d',D);nzTerm(true)}}catch(e){$('#nz_st').textContent=String(e.message||e)}}
+function nzTermCard(){const t=D.term||{};return`<div class="card blk"><b>🌐 Por internet</b><p class=mut style="margin:4px 0">${t.net?(t.netSt?'<span style="color:#c62828">⚠️ '+E(t.netSt)+'</span>':'✅ Activo'+(t.netOk?' · '+fdt(t.netOk):'')):'Trabaja desde casa: tus cambios viajan cifrados por internet a la ContApp del despacho.'}</p>
+ ${nzPC()?`<div class=row>${t.net?`<button class="btn s" onclick="nzTerm(true).then(()=>{toast('Sincronizado por internet');termCfg()})">🔄 Sincronizar ahora</button><button class="btn s l" onclick="D.term.net=false;kv('put','d',D);termCfg()">Desactivar</button>`:`<button class="btn s" onclick="D.term.net=true;kv('put','d',D);nzTerm(true).then(termCfg)">🌐 Activar</button>`}</div>`:'<p class=warn>Disponible en NominApp para Windows.</p>'}</div>`}
+/* ---------- enganches en pantallas existentes ---------- */
+try{const _uv=usersView;usersView=function(){const r=_uv.apply(this,arguments);try{if(!TERM){const sh=document.querySelector('#m .sheet'),d=document.createElement('div');d.innerHTML=nzUsersCard();sh.insertBefore(d.firstElementChild,sh.children[3]||null)}}catch(e){}return r}}catch(e){}
+try{const _cv=chkView;chkView=function(){const r=_cv.apply(this,arguments);try{if(!TERM){const sh=document.querySelector('#m .sheet'),d=document.createElement('div');d.innerHTML=nzChkCard();sh.insertBefore(d.firstElementChild,sh.children[3]||null)}}catch(e){}return r}}catch(e){}
+try{const _tl=termLinkView;termLinkView=function(){const r=_tl.apply(this,arguments);try{if(nzPC()){const m=$('#main'),d=document.createElement('div');d.innerHTML=`<div class="card blk" style="border-color:#1565c0"><b>🌐 Conectar por internet</b><p class=mut style="margin:4px 0">Desde casa o desde cualquier lugar: solo tu código de usuario (el mismo que te dio tu contador).</p><input id=nz_code placeholder="XXXX-XXXX-XXXX" autocapitalize=characters style="font:700 20px ui-monospace,monospace;letter-spacing:2px;text-align:center"><div class=ctr><button class=btn onclick="nzTermLink()">🌐 Conectar</button></div><p id=nz_st class=mut style="text-align:center"></p></div>`;m.insertBefore(d.firstElementChild,m.children[1]||null)}}catch(e){}return r}}catch(e){}
+try{const _tc=termCfg;termCfg=function(){const r=_tc.apply(this,arguments);try{const m=$('#main'),d=document.createElement('div');d.innerHTML=nzTermCard();m.insertBefore(d.firstElementChild,m.children[3]||null)}catch(e){}return r}}catch(e){}
+setInterval(()=>{try{TERM?nzTerm(0):nzCentral(0)}catch(e){}},120000);
+setTimeout(()=>{try{TERM?nzTerm(1):nzCentral(1)}catch(e){}},12000);
+</script>
 
 </body></html>
